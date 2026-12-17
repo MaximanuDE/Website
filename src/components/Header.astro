@@ -10,10 +10,10 @@ const current = Astro.url.pathname.replace(/\/?$/, "/");
 <header class="site-header sticky top-0 z-50 border-b border-line bg-bg/80 backdrop-blur">
     <!--
         One nav for all screen sizes. From md up it sits in the middle of three columns
-        (brand, nav, actions), so it is centered on the page. On small screens it wraps
-        below the brand row and opens and closes by animating its grid row.
+        (brand, nav, actions), so it is centered on the page. On small screens it is a panel
+        that drops down over the page (the header keeps its height) by animating its grid row.
     -->
-    <div class="container flex flex-wrap items-center gap-x-6 py-3 md:grid md:grid-cols-[1fr_auto_1fr]">
+    <div class="container flex h-15 items-center gap-x-6 md:grid md:grid-cols-[1fr_auto_1fr]">
         <a
             href="/"
             class="mr-auto flex items-center gap-2.5 font-semibold tracking-tight md:mr-0 md:justify-self-start"
@@ -25,11 +25,11 @@ const current = Astro.url.pathname.replace(/\/?$/, "/");
         <nav
             id="site-nav"
             aria-label="Main"
-            class="invisible order-last grid basis-full grid-rows-[0fr] transition-[grid-template-rows,visibility] duration-300 motion-reduce:transition-none data-open:visible data-open:grid-rows-[1fr] md:visible md:order-none md:basis-auto md:grid-rows-[1fr]"
+            class="invisible absolute inset-x-0 top-full grid grid-rows-[0fr] border-b border-line bg-bg shadow-[0_24px_48px_-24px_rgb(0_0_0/0.5)] transition-[grid-template-rows,visibility] duration-300 motion-reduce:transition-none data-open:visible data-open:grid-rows-[1fr] md:visible md:static md:grid-rows-[1fr] md:border-0 md:bg-transparent md:shadow-none"
         >
-            <ul class="-mx-3 flex min-h-0 flex-col overflow-hidden pt-2 text-sm md:mx-0 md:flex-row md:gap-1 md:pt-0">
+            <ul class="container flex min-h-0 flex-col overflow-hidden text-sm md:flex-row md:gap-1 md:p-0">
                 {nav.map((link) => (
-                    <li>
+                    <li class="first:pt-3 last:pb-3 md:first:pt-0 md:last:pb-0">
                         <a href={link.href} class="nav-link" aria-current={link.href === current ? "page" : undefined}>
                             {link.label}
                         </a>
