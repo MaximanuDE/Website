@@ -1,0 +1,36 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHeader from "@/components/PageHeader.astro";
+import ProjectSection from "@/components/ProjectSection.astro";
+import { projects } from "@/data/projects";
+import { langFromUrl, langPaths } from "@/lib/i18n";
+
+export const getStaticPaths = langPaths;
+
+const lang = langFromUrl(Astro.url);
+
+const text = {
+    en: {
+        title: "Projects",
+        description: "The projects of Maximanu.DE: what they are and where to find them.",
+        heading: "What's being built.",
+        intro: "Everything Maximanu.DE builds and runs, and where to find it.",
+    },
+    de: {
+        title: "Projekte",
+        description: "Die Projekte von Maximanu.DE: was sie sind und wo du sie findest.",
+        heading: "Woran gebaut wird.",
+        intro: "Alles, was Maximanu.DE baut und betreibt, und wo du es findest.",
+    },
+}[lang];
+---
+
+<BaseLayout title={text.title} description={text.description}>
+    <PageHeader eyebrow={text.title} title={text.heading} text={text.intro} />
+
+    <div class="section container divide-y divide-line">
+        {projects.map((project) => (
+            <ProjectSection project={project} />
+        ))}
+    </div>
+</BaseLayout>

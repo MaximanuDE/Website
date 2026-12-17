@@ -1,7 +1,8 @@
 import type { IconName } from "@/lib/icons";
+import type { Localized } from "@/lib/i18n";
 
 export interface ProjectLink {
-    label: string;
+    label: Localized;
     href: string;
     icon: IconName;
 }
@@ -15,49 +16,75 @@ export interface Project {
     id: string;
     name: string;
     icon: IconName;
-    category: string;
+    category: Localized;
     /** One line, for the cards on the home page. */
-    tagline: string;
+    tagline: Localized;
     /** Two or three sentences, for the projects page. */
-    description: string;
+    description: Localized;
     /** Where to find out more: website, download, source code. */
     links: ProjectLink[];
 }
+
+const sourceCode: Localized = { en: "Source code", de: "Quellcode" };
 
 export const projects: Project[] = [
     {
         id: "mlobbysystem",
         name: "MLobbySystem",
         icon: "box-seam",
-        category: "Minecraft plugin",
-        tagline: "A lightweight lobby plugin for Paper and Folia networks.",
-        description:
-            "A hub plugin for servers behind a BungeeCord or Velocity proxy, with server selectors, hub PvP, launchpads and lobby protection. Everything is configurable.",
+        category: { en: "Minecraft plugin", de: "Minecraft-Plugin" },
+        tagline: {
+            en: "A lightweight lobby plugin for Paper and Folia networks.",
+            de: "Ein schlankes Lobby-Plugin für Paper- und Folia-Netzwerke.",
+        },
+        description: {
+            en: "A hub plugin for servers behind a BungeeCord or Velocity proxy, with server selectors, hub PvP, launchpads and lobby protection. Everything is configurable.",
+            de: "Ein Hub-Plugin für Server hinter einem BungeeCord- oder Velocity-Proxy, mit Server-Auswahl, Hub-PvP, Launchpads und Lobby-Schutz. Alles ist konfigurierbar.",
+        },
         links: [
-            { label: "Modrinth", href: "https://modrinth.com/plugin/mlobbysystem", icon: "download" },
-            { label: "Source code", href: "https://github.com/MaximanuDE/LobbySystem", icon: "github" },
+            {
+                label: { en: "Modrinth", de: "Modrinth" },
+                href: "https://modrinth.com/plugin/mlobbysystem",
+                icon: "download",
+            },
+            { label: sourceCode, href: "https://github.com/MaximanuDE/LobbySystem", icon: "github" },
         ],
     },
     {
         id: "shadetools",
         name: "ShadeTools",
         icon: "tools",
-        category: "Browser tools",
-        tagline: "Small browser tools that run entirely on your device.",
-        description:
-            "Tools for everyday tasks, such as a password generator and text and color generators. Everything runs in your browser, without an account and without your data leaving your device.",
+        category: { en: "Browser tools", de: "Browser-Tools" },
+        tagline: {
+            en: "Small browser tools that run entirely on your device.",
+            de: "Kleine Browser-Tools, die komplett auf deinem Gerät laufen.",
+        },
+        description: {
+            en: "Tools for everyday tasks, such as a password generator and text and color generators. Everything runs in your browser, without an account and without your data leaving your device.",
+            de: "Tools für alltägliche Aufgaben, etwa ein Passwort-Generator sowie Text- und Farbgeneratoren. Alles läuft in deinem Browser, ohne Konto und ohne dass deine Daten dein Gerät verlassen.",
+        },
         links: [
-            { label: "Open ShadeTools", href: "https://shadetools.maximanu.de", icon: "box-arrow-up-right" },
-            { label: "Source code", href: "https://github.com/MaximanuDE/ShadeTools", icon: "github" },
+            {
+                label: { en: "Open ShadeTools", de: "ShadeTools öffnen" },
+                href: "https://shadetools.maximanu.de",
+                icon: "box-arrow-up-right",
+            },
+            { label: sourceCode, href: "https://github.com/MaximanuDE/ShadeTools", icon: "github" },
         ],
     },
     {
         id: "solunamc",
         name: "SolunaMC",
         icon: "gem",
-        category: "Minecraft network",
-        tagline: "A Minecraft network built around community and gameplay.",
-        description: "A Minecraft server network built around community and gameplay, run by Maximanu.DE.",
+        category: { en: "Minecraft network", de: "Minecraft-Netzwerk" },
+        tagline: {
+            en: "A Minecraft network built around community and gameplay.",
+            de: "Ein Minecraft-Netzwerk rund um Community und Gameplay.",
+        },
+        description: {
+            en: "A Minecraft server network built around community and gameplay, run by Maximanu.DE.",
+            de: "Ein Minecraft-Servernetzwerk rund um Community und Gameplay, betrieben von Maximanu.DE.",
+        },
         links: [],
     },
 ];

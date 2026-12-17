@@ -4,6 +4,7 @@ import { Font } from "astro:assets";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import { site } from "@/data/site";
+import { defaultLang, langFromUrl, langs, ogLocales, t, translatePath } from "@/lib/i18n";
 
 interface Props {
     /** Page title without the site name. Leave out on the home page. */
@@ -15,6 +16,7 @@ interface Props {
 
 const { title, description, noindex = false } = Astro.props;
 
+const lang = langFromUrl(Astro.url);
 const fullTitle = title ? `${title} - ${site.name}` : site.name;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const image = new URL("/og.png", Astro.site);
@@ -37,7 +39,7 @@ const structuredData = {
             "@id": `${site.url}/#website`,
             name: site.name,
             url: site.url,
-            inLanguage: "en",
+            inLanguage: [...langs],
             publisher: { "@id": `${site.url}/#organization` },
         },
     ],
@@ -45,7 +47,7 @@ const structuredData = {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -53,9 +55,24 @@ const structuredData = {
         <title>{fullTitle}</title>
         <meta name="description" content={description} />
         {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+        <!-- The same page in every language, so search engines show the right one. -->
+        {!noindex &&
+            [...langs, "x-default" as const].map((hreflang) => (
+                <link
+                    rel="alternate"
+                    hreflang={hreflang}
+                    href={
+                        new URL(
+                            translatePath(Astro.url.pathname, hreflang === "x-default" ? defaultLang : hreflang),
+                            Astro.site,
+                        )
+                    }
+                />
+            ))}
 
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content={site.name} />
+        <meta property="og:locale" content={ogLocales[lang]} />
         <meta property="og:title" content={fullTitle} />
         <meta property="og:description" content={description} />
         {!noindex && <meta property="og:url" content={canonical} />}
@@ -76,6 +93,29 @@ const structuredData = {
         <Font cssVariable="--font-geist-mono" />
 
         <!--
+            Language, before anything is drawn. Without a choice from the language switch, English
+            pages send visitors whose browser prefers German to the German page; German pages stay,
+            so links to them (and search engines) always get German. A stored choice wins both ways.
+            Browser languages other than English and German are skipped: ["fr", "de"] means German.
+        -->
+        <script is:inline>
+            try {
+                const page = document.documentElement.lang;
+                const system =
+                    navigator.languages
+                        .map((tag) => tag.slice(0, 2).toLowerCase())
+                        .find((tag) => tag === "de" || tag === "en") ?? "en";
+                const wanted = localStorage.getItem("lang") ?? (page === "en" ? system : page);
+                const { pathname, search, hash } = location;
+                if (wanted === "de" && page === "en" && !pathname.startsWith("/de/")) {
+                    location.replace("/de" + pathname + search + hash);
+                } else if (wanted === "en" && page === "de") {
+                    location.replace((pathname.replace(/^\/de(?=\/|$)/, "") || "/") + search + hash);
+                }
+            } catch {}
+        </script>
+
+        <!--
             Runs before the page is drawn, so it never flashes in the wrong theme.
             Reading storage throws when the browser blocks it; then the system theme is used.
         -->
@@ -94,7 +134,7 @@ const structuredData = {
             href="#main"
             class="sr-only z-60 rounded-lg bg-fg px-4 py-2 text-sm text-bg focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
         >
-            Skip to content
+            {t(lang).skipToContent}
         </a>
 
         <Header />

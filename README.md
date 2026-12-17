@@ -28,15 +28,18 @@ Dependabot opens one pull request a week with all dependency updates.
 
 ```text
 src/
-  pages/              One file per page; the file name is the URL (about.astro → /about/)
+  pages/[...lang]/    One file per page, built in English (/about/) and German (/de/about/)
+  pages/404.astro     404 pages (de/404.astro for German)
+  legal/              Imprint and privacy policy, one file per language
   layouts/
-    BaseLayout.astro  <head>, meta tags, theme script, header and footer
+    BaseLayout.astro  <head>, meta tags, language and theme scripts, header and footer
     LegalLayout.astro Long-form text pages (imprint, privacy)
   components/         Header, Footer, PageHeader, SectionHeader, ProjectCard,
                       ProjectSection, Icon
   data/
     site.ts           Site name, navigation, contact links
     projects.ts       All projects: names, short texts and links (home + /projects/)
+  lib/i18n.ts         Languages, paths and the texts shared by every page
   lib/icons.ts        Icon set
   styles/global.css   Tailwind setup, color tokens, shared classes (.btn, .card, .section, …)
 public/               Files copied as-is (icons, social image, robots.txt)
@@ -47,8 +50,11 @@ wrangler.jsonc        Cloudflare config: serves dist/ with 404.html for unknown 
 
 ### Common changes
 
-- **Add a page:** create `src/pages/name.astro` using `BaseLayout`. It's added to the
-  sitemap automatically. For the menu, add it to `nav` in `src/data/site.ts`.
+- **Add a page:** create `src/pages/[...lang]/name.astro` using `BaseLayout`, with
+  `export const getStaticPaths = langPaths;` and its texts for `en` and `de` (see the other pages).
+  It's added to the sitemap automatically. For the menu, add it to `nav` in `src/data/site.ts`.
+- **Languages:** English is at the root, German under `/de/`. Visitors without a choice get the
+  language of their browser; the EN/DE button in the header switches and remembers it.
 - **Add a project:** add an entry to `src/data/projects.ts`; it appears on the home page and
   on /projects/.
 - **Use an icon:** `<Icon name="github" />` with any name from

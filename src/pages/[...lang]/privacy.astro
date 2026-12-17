@@ -1,0 +1,12 @@
+---
+import PrivacyEn from "@/legal/PrivacyEn.astro";
+import PrivacyDe from "@/legal/PrivacyDe.astro";
+import { langFromUrl, langPaths } from "@/lib/i18n";
+
+export const getStaticPaths = langPaths;
+
+// Legal texts differ too much between languages for shared markup: each has its own file.
+const Page = langFromUrl(Astro.url) === "de" ? PrivacyDe : PrivacyEn;
+---
+
+<Page />

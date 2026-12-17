@@ -1,0 +1,43 @@
+---
+/* The 404 page, for /404.html and /de/404.html. Cloudflare serves the one nearest to the missing path. */
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { langFromUrl, localize } from "@/lib/i18n";
+
+const lang = langFromUrl(Astro.url);
+
+const text = {
+    en: {
+        title: "Page not found",
+        description: "The page you're looking for doesn't exist.",
+        heading: "Page not found.",
+        intro: "The page you're looking for doesn't exist or may have been moved somewhere else.",
+        home: "Back home",
+        projects: "View projects",
+    },
+    de: {
+        title: "Seite nicht gefunden",
+        description: "Die gesuchte Seite gibt es nicht.",
+        heading: "Seite nicht gefunden.",
+        intro: "Die Seite, die du suchst, gibt es nicht oder sie ist umgezogen.",
+        home: "Zur Startseite",
+        projects: "Projekte ansehen",
+    },
+}[lang];
+---
+
+<BaseLayout title={text.title} description={text.description} noindex>
+    <div class="container flex flex-1 flex-col justify-center py-24">
+        <p class="eyebrow">404</p>
+        <h1 class="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">{text.heading}</h1>
+        <p class="mt-4 max-w-md text-lg text-muted">{text.intro}</p>
+
+        <div class="mt-10 flex flex-wrap gap-3">
+            <a href={localize("/", lang)} class="btn btn-primary">
+                {text.home}
+            </a>
+            <a href={localize("/projects/", lang)} class="btn btn-secondary">
+                {text.projects}
+            </a>
+        </div>
+    </div>
+</BaseLayout>

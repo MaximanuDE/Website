@@ -1,4 +1,5 @@
 import type { IconName } from "@/lib/icons";
+import type { Localized } from "@/lib/i18n";
 
 export const site = {
     name: "Maximanu.DE",
@@ -13,25 +14,31 @@ export const site = {
 /** A URL as shown to visitors, without "https://". */
 const displayUrl = (url: string) => url.replace(/^https?:\/\//, "");
 
+/** A link to a page of the site. The path is the English one; localize() adds the /de/ prefix. */
+export interface NavLink {
+    href: string;
+    label: Localized;
+}
+
 /** Main navigation, shown in the header. */
-export const nav = [
-    { href: "/", label: "Home" },
-    { href: "/projects/", label: "Projects" },
-    { href: "/about/", label: "About" },
-    { href: "/contact/", label: "Contact" },
-] as const;
+export const nav: NavLink[] = [
+    { href: "/", label: { en: "Home", de: "Start" } },
+    { href: "/projects/", label: { en: "Projects", de: "Projekte" } },
+    { href: "/about/", label: { en: "About", de: "Über" } },
+    { href: "/contact/", label: { en: "Contact", de: "Kontakt" } },
+];
 
 /** Links in the footer. */
-export const legalNav = [
-    { href: "/imprint/", label: "Imprint" },
-    { href: "/privacy/", label: "Privacy Policy" },
-] as const;
+export const legalNav: NavLink[] = [
+    { href: "/imprint/", label: { en: "Imprint", de: "Impressum" } },
+    { href: "/privacy/", label: { en: "Privacy Policy", de: "Datenschutz" } },
+];
 
 export interface ContactChannel {
     icon: IconName;
-    label: string;
+    label: Localized;
     /** What this channel is the right choice for. */
-    bestFor: string;
+    bestFor: Localized;
     href: string;
     /** The address as shown to the visitor. */
     display: string;
@@ -41,23 +48,32 @@ export interface ContactChannel {
 export const contactChannels: ContactChannel[] = [
     {
         icon: "envelope",
-        label: "Email",
-        bestFor: "Questions, collaboration, and privacy or legal requests.",
+        label: { en: "Email", de: "E-Mail" },
+        bestFor: {
+            en: "Questions, collaboration, and privacy or legal requests.",
+            de: "Fragen, Zusammenarbeit sowie Anfragen zu Datenschutz und Rechtlichem.",
+        },
         href: `mailto:${site.email}`,
         display: site.email,
     },
     {
         icon: "github",
-        label: "GitHub",
-        bestFor: "Source code, bug reports and feature requests.",
+        label: { en: "GitHub", de: "GitHub" },
+        bestFor: {
+            en: "Source code, bug reports and feature requests.",
+            de: "Quellcode, Fehlermeldungen und Feature-Wünsche.",
+        },
         href: site.github,
         display: displayUrl(site.github),
         external: true,
     },
     {
         icon: "discord",
-        label: "Discord",
-        bestFor: "The community, quick questions and news.",
+        label: { en: "Discord", de: "Discord" },
+        bestFor: {
+            en: "The community, quick questions and news.",
+            de: "Die Community, schnelle Fragen und Neuigkeiten.",
+        },
         href: site.discord,
         display: displayUrl(site.discord),
         external: true,

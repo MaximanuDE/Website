@@ -3,7 +3,11 @@ import { Image } from "astro:assets";
 import Icon from "@/components/Icon.astro";
 import logo from "@/assets/logo.png";
 import { nav, site } from "@/data/site";
+import { langFromUrl, langNames, localize, t, translatePath } from "@/lib/i18n";
 
+const lang = langFromUrl(Astro.url);
+const other = lang === "en" ? "de" : "en";
+const text = t(lang);
 const current = Astro.url.pathname.replace(/\/?$/, "/");
 ---
 
@@ -15,7 +19,7 @@ const current = Astro.url.pathname.replace(/\/?$/, "/");
     -->
     <div class="container flex h-16 items-center gap-x-6 md:grid md:grid-cols-[1fr_auto_1fr]">
         <a
-            href="/"
+            href={localize("/", lang)}
             class="mr-auto flex items-center gap-2.5 font-semibold tracking-tight md:mr-0 md:justify-self-start"
         >
             <Image src={logo} alt="" width={26} densities={[1, 2, 3]} loading="eager" class="h-auto w-6.5" />
@@ -24,26 +28,43 @@ const current = Astro.url.pathname.replace(/\/?$/, "/");
 
         <nav
             id="site-nav"
-            aria-label="Main"
+            aria-label={text.mainNav}
             class="invisible absolute inset-x-0 top-full grid grid-rows-[0fr] border-b border-line bg-bg shadow-[0_24px_48px_-24px_rgb(0_0_0/0.5)] transition-[grid-template-rows,visibility] duration-300 motion-reduce:transition-none data-open:visible data-open:grid-rows-[1fr] md:visible md:static md:grid-rows-[1fr] md:border-0 md:bg-transparent md:shadow-none"
         >
             <ul class="container flex min-h-0 flex-col overflow-hidden text-sm md:flex-row md:gap-1 md:p-0">
-                {nav.map((link) => (
-                    <li class="first:pt-3 last:pb-3 md:first:pt-0 md:last:pb-0">
-                        <a href={link.href} class="nav-link" aria-current={link.href === current ? "page" : undefined}>
-                            {link.label}
-                        </a>
-                    </li>
-                ))}
+                {nav.map((link) => {
+                    const href = localize(link.href, lang);
+                    return (
+                        <li class="first:pt-3 last:pb-3 md:first:pt-0 md:last:pb-0">
+                            <a href={href} class="nav-link" aria-current={href === current ? "page" : undefined}>
+                                {link.label[lang]}
+                            </a>
+                        </li>
+                    );
+                })}
             </ul>
         </nav>
 
         <div class="flex items-center gap-1 md:justify-self-end">
             <a href={site.github} class="icon-btn" target="_blank" rel="noopener noreferrer">
-                <Icon name="github" label={`${site.name} on GitHub`} />
+                <Icon name="github" label={`${site.name} ${text.onGitHub}`} />
             </a>
 
-            <button id="theme-toggle" type="button" class="icon-btn" aria-label="Dark theme" aria-pressed="false">
+            <!-- The same page in the other language. The script remembers the choice. -->
+            <a
+                id="lang-switch"
+                href={translatePath(Astro.url.pathname, other)}
+                hreflang={other}
+                lang={other}
+                data-lang={other}
+                class="icon-btn font-mono text-xs font-semibold uppercase"
+                aria-label={langNames[other]}
+                title={langNames[other]}
+            >
+                {other}
+            </a>
+
+            <button id="theme-toggle" type="button" class="icon-btn" aria-label={text.darkTheme} aria-pressed="false">
                 <Icon name="moon" class="dark:hidden" />
                 <Icon name="sun" class="hidden dark:inline-block" />
             </button>
@@ -54,7 +75,7 @@ const current = Astro.url.pathname.replace(/\/?$/, "/");
                 class="icon-btn md:hidden"
                 aria-controls="site-nav"
                 aria-expanded="false"
-                aria-label="Menu"
+                aria-label={text.menu}
             >
                 <Icon name="list" class="text-lg" />
             </button>
@@ -104,6 +125,25 @@ const current = Astro.url.pathname.replace(/\/?$/, "/");
         if (!storedTheme()) {
             root.dataset.theme = event.matches ? "dark" : "light";
             syncThemeToggle();
+        }
+    });
+
+    // Language switch. Without a stored choice the page follows the browser's language
+    // (see the inline script in BaseLayout), so a choice that matches it is not stored.
+    document.querySelector<HTMLAnchorElement>("#lang-switch")!.addEventListener("click", (event) => {
+        const lang = (event.currentTarget as HTMLAnchorElement).dataset.lang!;
+        const system =
+            navigator.languages
+                .map((tag) => tag.slice(0, 2).toLowerCase())
+                .find((tag) => tag === "de" || tag === "en") ?? "en";
+        try {
+            if (lang === system) {
+                localStorage.removeItem("lang");
+            } else {
+                localStorage.setItem("lang", lang);
+            }
+        } catch {
+            // Storage is blocked: the link still works, the choice just isn't remembered.
         }
     });
 

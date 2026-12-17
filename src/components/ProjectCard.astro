@@ -2,15 +2,17 @@
 /* A project teaser for the home page; links to its section on /projects/. */
 import Icon from "@/components/Icon.astro";
 import type { Project } from "@/data/projects";
+import { langFromUrl, localize } from "@/lib/i18n";
 
 interface Props {
     project: Project;
 }
 
 const { id, name, icon, category, tagline } = Astro.props.project;
+const lang = langFromUrl(Astro.url);
 ---
 
-<a href={`/projects/#${id}`} class="card card-link reveal group flex flex-col">
+<a href={`${localize("/projects/", lang)}#${id}`} class="card card-link reveal group flex flex-col">
     <div class="flex items-center justify-between">
         <span class="icon-tile">
             <Icon name={icon} />
@@ -18,7 +20,7 @@ const { id, name, icon, category, tagline } = Astro.props.project;
         <Icon name="arrow-right" class="text-muted transition group-hover:translate-x-0.5 group-hover:text-accent" />
     </div>
 
-    <p class="mt-5 font-mono text-xs text-muted">{category}</p>
+    <p class="mt-5 font-mono text-xs text-muted">{category[lang]}</p>
     <h3 class="mt-1 text-lg font-semibold">{name}</h3>
-    <p class="mt-2 text-sm leading-6 text-muted">{tagline}</p>
+    <p class="mt-2 text-sm leading-6 text-muted">{tagline[lang]}</p>
 </a>

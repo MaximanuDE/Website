@@ -2,12 +2,14 @@
 /* One project as a short entry on the projects page: what it is, and where to find it. */
 import Icon from "@/components/Icon.astro";
 import type { Project } from "@/data/projects";
+import { langFromUrl } from "@/lib/i18n";
 
 interface Props {
     project: Project;
 }
 
 const { id, name, icon, category, description, links } = Astro.props.project;
+const lang = langFromUrl(Astro.url);
 ---
 
 <article id={id} class="reveal grid gap-4 py-10 first:pt-0 last:pb-0 md:grid-cols-[16rem_1fr] md:gap-12">
@@ -17,12 +19,12 @@ const { id, name, icon, category, description, links } = Astro.props.project;
         </span>
         <div>
             <h2 class="text-xl font-semibold tracking-tight">{name}</h2>
-            <p class="mt-0.5 font-mono text-xs text-muted">{category}</p>
+            <p class="mt-0.5 font-mono text-xs text-muted">{category[lang]}</p>
         </div>
     </div>
 
     <div>
-        <p class="max-w-2xl text-muted">{description}</p>
+        <p class="max-w-2xl text-muted">{description[lang]}</p>
 
         {links.length > 0 && (
             <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
@@ -35,7 +37,7 @@ const { id, name, icon, category, description, links } = Astro.props.project;
                             rel="noopener noreferrer"
                         >
                             <Icon name={link.icon} class="text-muted" />
-                            {link.label}
+                            {link.label[lang]}
                         </a>
                     </li>
                 ))}

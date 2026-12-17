@@ -220,6 +220,13 @@
         text-wrap: balance;
     }
 
+    /* German has long compound words ("Datenschutzerklärung") that don't fit a phone screen;
+       only those get hyphenated, shorter words never. */
+    :lang(de) :is(h1, h2, h3) {
+        hyphens: auto;
+        hyphenate-limit-chars: 12 5 5;
+    }
+
     p,
     li,
     dd {

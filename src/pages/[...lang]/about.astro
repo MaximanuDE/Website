@@ -1,0 +1,174 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHeader from "@/components/PageHeader.astro";
+import SectionHeader from "@/components/SectionHeader.astro";
+import Icon from "@/components/Icon.astro";
+import type { IconName } from "@/lib/icons";
+import { langFromUrl, langPaths, type Localized } from "@/lib/i18n";
+
+export const getStaticPaths = langPaths;
+
+const lang = langFromUrl(Astro.url);
+
+const text = {
+    en: {
+        title: "About",
+        description: "What Maximanu.DE is: an independent project from Germany building small, focused software.",
+        heading: "Independent, focused, made in Germany.",
+        intro: "Maximanu.DE is an independent project that builds small, focused software, from server plugins to web tools.",
+        ideaEyebrow: "The idea",
+        ideaTitle: "Do one thing, and do it well.",
+        idea: [
+            "A lot of software tries to do everything and ends up heavy, slow and full of things nobody asked for. The projects here go the other way: each one solves a clear problem, stays small and is easy to run.",
+            "That means plugins you can drop onto a server and configure in a few minutes, tools that open instantly in your browser and never send your data anywhere, and code that's public, so you can see exactly what it does.",
+        ],
+        focusEyebrow: "Focus",
+        focusTitle: "What's built here",
+        timelineEyebrow: "Timeline",
+        timelineTitle: "How it got here",
+    },
+    de: {
+        title: "Über",
+        description:
+            "Was Maximanu.DE ist: ein unabhängiges Projekt aus Deutschland, das kleine, fokussierte Software baut.",
+        heading: "Unabhängig, fokussiert, aus Deutschland.",
+        intro: "Maximanu.DE ist ein unabhängiges Projekt, das kleine, fokussierte Software baut, von Server-Plugins bis zu Web-Tools.",
+        ideaEyebrow: "Die Idee",
+        ideaTitle: "Eine Sache machen, und die richtig.",
+        idea: [
+            "Viel Software will alles können und wird dabei schwer, langsam und voll mit Dingen, die niemand braucht. Die Projekte hier gehen den anderen Weg: Jedes löst ein klares Problem, bleibt klein und ist einfach zu betreiben.",
+            "Das heißt: Plugins, die du auf einen Server legst und in wenigen Minuten eingerichtet hast, Tools, die sofort im Browser laufen und deine Daten nirgendwohin schicken, und Code, der öffentlich ist, damit du genau siehst, was er tut.",
+        ],
+        focusEyebrow: "Schwerpunkte",
+        focusTitle: "Was hier entsteht",
+        timelineEyebrow: "Zeitleiste",
+        timelineTitle: "Wie es dazu kam",
+    },
+}[lang];
+
+const areas: { icon: IconName; title: Localized; text: Localized; stack: string[] }[] = [
+    {
+        icon: "box-seam",
+        title: { en: "Server plugins", de: "Server-Plugins" },
+        text: {
+            en: "Plugins and server software that do their job without dragging the server down.",
+            de: "Plugins und Server-Software, die ihren Job machen, ohne den Server auszubremsen.",
+        },
+        stack: ["Java", "Paper & Folia", "Gradle"],
+    },
+    {
+        icon: "window",
+        title: { en: "Web", de: "Web" },
+        text: {
+            en: "Fast, simple websites and browser tools that work without accounts or tracking.",
+            de: "Schnelle, schlichte Websites und Browser-Tools, die ohne Konto und ohne Tracking funktionieren.",
+        },
+        stack: ["HTML & CSS", "JavaScript / TypeScript", "Astro", "Tailwind CSS"],
+    },
+    {
+        icon: "hdd-network",
+        title: { en: "Servers & tooling", de: "Server & Tooling" },
+        text: {
+            en: "Running servers, automating the boring parts and building the odd tool in another language.",
+            de: "Server betreiben, die lästigen Teile automatisieren und ab und zu ein Tool in einer anderen Sprache bauen.",
+        },
+        stack: ["Docker", "Python", "Rust"],
+    },
+];
+
+const timeline: { date: Localized; title: string; text: Localized }[] = [
+    {
+        date: { en: "Oct 2024", de: "Okt. 2024" },
+        title: "Maximanu.DE on GitHub",
+        text: {
+            en: "The organization for all projects is created.",
+            de: "Die Organisation für alle Projekte entsteht.",
+        },
+    },
+    {
+        date: { en: "Jan 2025", de: "Jan. 2025" },
+        title: "maximanu.de",
+        text: {
+            en: "Work starts on the first version of maximanu.de.",
+            de: "Die Arbeit an der ersten Version von maximanu.de beginnt.",
+        },
+    },
+    {
+        date: { en: "Apr 2026", de: "Apr. 2026" },
+        title: "MLobbySystem",
+        text: {
+            en: "The lobby plugin is published on Modrinth.",
+            de: "Das Lobby-Plugin erscheint auf Modrinth.",
+        },
+    },
+    {
+        date: { en: "Aug 2026", de: "Aug. 2026" },
+        title: "ShadeTools",
+        text: {
+            en: "The first browser tools go live, all running on your device.",
+            de: "Die ersten Browser-Tools gehen online, alle laufen auf deinem Gerät.",
+        },
+    },
+    {
+        date: { en: "Dec 2026", de: "Dez. 2026" },
+        title: "MLobbySystem 1.0",
+        text: {
+            en: "The first stable release, for Minecraft up to 26.3.",
+            de: "Die erste stabile Version, für Minecraft bis 26.3.",
+        },
+    },
+];
+---
+
+<BaseLayout title={text.title} description={text.description}>
+    <PageHeader eyebrow={text.title} title={text.heading} text={text.intro} />
+
+    <!-- The idea -->
+    <section class="section container grid gap-12 lg:grid-cols-[1fr_1.2fr]">
+        <SectionHeader eyebrow={text.ideaEyebrow} title={text.ideaTitle} />
+        <div class="space-y-5 text-lg leading-8 text-muted">
+            {text.idea.map((paragraph) => (
+                <p>{paragraph}</p>
+            ))}
+        </div>
+    </section>
+
+    <!-- What's built here -->
+    <section class="border-y border-line bg-surface">
+        <div class="section container">
+            <SectionHeader eyebrow={text.focusEyebrow} title={text.focusTitle} />
+
+            <div class="mt-12 grid gap-10 md:grid-cols-3">
+                {areas.map((area) => (
+                    <div class="reveal">
+                        <span class="icon-tile">
+                            <Icon name={area.icon} />
+                        </span>
+                        <h3 class="mt-4 font-semibold">{area.title[lang]}</h3>
+                        <p class="mt-2 text-sm leading-6 text-muted">{area.text[lang]}</p>
+                        <p class="mt-3 font-mono text-xs text-muted">{area.stack.join(" · ")}</p>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="section container">
+        <SectionHeader eyebrow={text.timelineEyebrow} title={text.timelineTitle} />
+
+        <ol class="mt-12 max-w-2xl border-l border-line">
+            {timeline.map((entry) => (
+                <li class="reveal relative pb-10 pl-8 last:pb-0">
+                    <span
+                        class="absolute top-1.5 -left-[5px] size-2.5 bg-accent shadow-[0_0_0_4px] shadow-bg"
+                        aria-hidden="true"
+                    />
+                    <p class="font-mono text-xs text-muted">{entry.date[lang]}</p>
+                    <h3 class="mt-1 font-semibold">{entry.title}</h3>
+                    <p class="mt-1 text-sm leading-6 text-muted">{entry.text[lang]}</p>
+                </li>
+            ))}
+        </ol>
+    </section>
+</BaseLayout>

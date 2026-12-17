@@ -4,9 +4,37 @@ import SectionHeader from "@/components/SectionHeader.astro";
 import ProjectCard from "@/components/ProjectCard.astro";
 import Icon from "@/components/Icon.astro";
 import { projects } from "@/data/projects";
+import { langFromUrl, langPaths, localize } from "@/lib/i18n";
+
+export const getStaticPaths = langPaths;
+
+const lang = langFromUrl(Astro.url);
+
+const text = {
+    en: {
+        description: "Maximanu.DE builds small, focused software: lightweight, open source and without tracking.",
+        eyebrow: "Independent · Open source",
+        title: "Small software,",
+        titleAccent: "built properly.",
+        intro: "Maximanu.DE builds small, focused software that does its job and stays out of your way: lightweight, open source and without tracking.",
+        cta: "Explore projects",
+        projectsEyebrow: "Projects",
+        projectsTitle: "Current projects",
+    },
+    de: {
+        description: "Maximanu.DE baut kleine, fokussierte Software: schlank, Open Source und ohne Tracking.",
+        eyebrow: "Unabhängig · Open Source",
+        title: "Kleine Software,",
+        titleAccent: "richtig gebaut.",
+        intro: "Maximanu.DE baut kleine, fokussierte Software, die ihren Job macht und dir nicht im Weg steht: schlank, Open Source und ohne Tracking.",
+        cta: "Projekte ansehen",
+        projectsEyebrow: "Projekte",
+        projectsTitle: "Aktuelle Projekte",
+    },
+}[lang];
 ---
 
-<BaseLayout description="Maximanu.DE builds small, focused software: lightweight, open source and without tracking.">
+<BaseLayout description={text.description}>
     <!-- Hero -->
     <section class="relative overflow-hidden border-b border-line">
         <div class="bg-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
@@ -18,20 +46,19 @@ import { projects } from "@/data/projects";
         </div>
 
         <div class="relative container py-20 sm:py-28">
-            <p class="eyebrow motion-safe:animate-fade-up">Independent · Open source</p>
+            <p class="eyebrow motion-safe:animate-fade-up">{text.eyebrow}</p>
 
             <h1 class="mt-5 max-w-3xl text-5xl font-semibold tracking-tight motion-safe:animate-fade-up motion-safe:[animation-delay:60ms] sm:text-6xl lg:text-7xl">
-                Small software, <span class="text-gradient">built properly.</span>
+                {text.title} <span class="text-gradient">{text.titleAccent}</span>
             </h1>
 
             <p class="mt-6 max-w-xl text-lg text-muted motion-safe:animate-fade-up motion-safe:[animation-delay:120ms]">
-                Maximanu.DE builds small, focused software that does its job and stays out of your way: lightweight,
-                open source and without tracking.
+                {text.intro}
             </p>
 
             <div class="mt-10 flex flex-wrap gap-3 motion-safe:animate-fade-up motion-safe:[animation-delay:180ms]">
-                <a href="/projects/" class="btn btn-primary">
-                    Explore projects
+                <a href={localize("/projects/", lang)} class="btn btn-primary">
+                    {text.cta}
                     <Icon name="arrow-right" />
                 </a>
             </div>
@@ -40,7 +67,7 @@ import { projects } from "@/data/projects";
 
     <!-- Projects -->
     <section class="section container">
-        <SectionHeader eyebrow="Projects" title="Current projects" />
+        <SectionHeader eyebrow={text.projectsEyebrow} title={text.projectsTitle} />
 
         <div class="mt-12 grid gap-4 md:grid-cols-3">
             {projects.map((project) => (

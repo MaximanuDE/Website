@@ -1,0 +1,12 @@
+---
+import ImprintEn from "@/legal/ImprintEn.astro";
+import ImprintDe from "@/legal/ImprintDe.astro";
+import { langFromUrl, langPaths } from "@/lib/i18n";
+
+export const getStaticPaths = langPaths;
+
+// Legal texts differ too much between languages for shared markup: each has its own file.
+const Page = langFromUrl(Astro.url) === "de" ? ImprintDe : ImprintEn;
+---
+
+<Page />
