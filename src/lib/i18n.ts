@@ -49,7 +49,7 @@ const ui = {
         onGitHub: "on GitHub",
         darkTheme: "Dark theme",
         menu: "Menu",
-        switchLanguage: "Deutsch",
+        language: "Language",
     },
     de: {
         skipToContent: "Zum Inhalt springen",
@@ -58,7 +58,7 @@ const ui = {
         onGitHub: "auf GitHub",
         darkTheme: "Dunkles Design",
         menu: "Menü",
-        switchLanguage: "English",
+        language: "Sprache",
     },
 } satisfies Localized<Record<string, string>>;
 

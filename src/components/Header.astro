@@ -3,10 +3,9 @@ import { Image } from "astro:assets";
 import Icon from "@/components/Icon.astro";
 import logo from "@/assets/logo.png";
 import { nav, site } from "@/data/site";
-import { langFromUrl, langNames, localize, t, translatePath } from "@/lib/i18n";
+import { langFromUrl, langNames, langs, localize, t, translatePath } from "@/lib/i18n";
 
 const lang = langFromUrl(Astro.url);
-const other = lang === "en" ? "de" : "en";
 const text = t(lang);
 const current = Astro.url.pathname.replace(/\/?$/, "/");
 ---
@@ -50,19 +49,41 @@ const current = Astro.url.pathname.replace(/\/?$/, "/");
                 <Icon name="github" label={`${site.name} ${text.onGitHub}`} />
             </a>
 
-            <!-- The same page in the other language. The script remembers the choice. -->
-            <a
+            <!--
+                Language switch: the current language is highlighted, the other one links to the
+                same page in that language. The script remembers the choice.
+            -->
+            <div
                 id="lang-switch"
-                href={translatePath(Astro.url.pathname, other)}
-                hreflang={other}
-                lang={other}
-                data-lang={other}
-                class="icon-btn font-mono text-xs font-semibold uppercase"
-                aria-label={langNames[other]}
-                title={langNames[other]}
+                role="group"
+                aria-label={text.language}
+                class="flex h-9 items-center gap-0.5 rounded-lg border border-line bg-surface/50 p-0.5 font-mono text-xs font-semibold"
             >
-                {other}
-            </a>
+                <Icon name="translate" class="mx-1.5 text-sm text-muted max-sm:hidden" />
+                {langs.map((code) =>
+                    code === lang ? (
+                        <span
+                            class="grid h-full place-items-center rounded-md bg-line px-2 text-fg uppercase"
+                            aria-current="true"
+                            aria-label={langNames[code]}
+                        >
+                            {code}
+                        </span>
+                    ) : (
+                        <a
+                            href={translatePath(Astro.url.pathname, code)}
+                            hreflang={code}
+                            lang={code}
+                            data-lang={code}
+                            class="grid h-full place-items-center rounded-md px-2 text-muted uppercase transition-colors hover:bg-line/50 hover:text-fg"
+                            aria-label={langNames[code]}
+                            title={langNames[code]}
+                        >
+                            {code}
+                        </a>
+                    ),
+                )}
+            </div>
 
             <button id="theme-toggle" type="button" class="icon-btn" aria-label={text.darkTheme} aria-pressed="false">
                 <Icon name="moon" class="dark:hidden" />
@@ -130,8 +151,11 @@ const current = Astro.url.pathname.replace(/\/?$/, "/");
 
     // Language switch. Without a stored choice the page follows the browser's language
     // (see the inline script in BaseLayout), so a choice that matches it is not stored.
-    document.querySelector<HTMLAnchorElement>("#lang-switch")!.addEventListener("click", (event) => {
-        const lang = (event.currentTarget as HTMLAnchorElement).dataset.lang!;
+    document.querySelector<HTMLElement>("#lang-switch")!.addEventListener("click", (event) => {
+        const lang = (event.target as Element).closest<HTMLElement>("[data-lang]")?.dataset.lang;
+        if (!lang) {
+            return;
+        }
         const system =
             navigator.languages
                 .map((tag) => tag.slice(0, 2).toLowerCase())
