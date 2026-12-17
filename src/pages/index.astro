@@ -13,23 +13,23 @@ import { projects } from "@/data/projects";
         <!-- Light spread across the hero: a wide glow at the top, softer ones to the sides. -->
         <div aria-hidden="true">
             <div class="glow -top-56 left-1/2 h-[30rem] w-[60rem] -translate-x-1/2 bg-accent/25"></div>
-            <div class="glow top-1/3 -left-40 size-[26rem] bg-accent/15"></div>
-            <div class="glow -right-32 -bottom-40 size-[30rem] bg-accent/20"></div>
+            <div class="glow top-1/3 -left-40 size-[26rem] bg-accent-2/15 [animation-delay:-6s]"></div>
+            <div class="glow -right-32 -bottom-40 size-[30rem] bg-accent/20 [animation-direction:alternate-reverse]"></div>
         </div>
 
         <div class="relative container py-20 sm:py-28">
-            <p class="eyebrow">Independent · Open source</p>
+            <p class="eyebrow motion-safe:animate-fade-up">Independent · Open source</p>
 
-            <h1 class="mt-5 max-w-3xl text-5xl font-semibold tracking-tight sm:text-6xl lg:text-7xl">
-                Small software, built properly.
+            <h1 class="mt-5 max-w-3xl text-5xl font-semibold tracking-tight motion-safe:animate-fade-up motion-safe:[animation-delay:60ms] sm:text-6xl lg:text-7xl">
+                Small software, <span class="text-gradient">built properly.</span>
             </h1>
 
-            <p class="mt-6 max-w-xl text-lg text-muted">
+            <p class="mt-6 max-w-xl text-lg text-muted motion-safe:animate-fade-up motion-safe:[animation-delay:120ms]">
                 Maximanu.DE builds small, focused software that does its job and stays out of your way: lightweight,
                 open source and without tracking.
             </p>
 
-            <div class="mt-10 flex flex-wrap gap-3">
+            <div class="mt-10 flex flex-wrap gap-3 motion-safe:animate-fade-up motion-safe:[animation-delay:180ms]">
                 <a href="/projects/" class="btn btn-primary">
                     Explore projects
                     <Icon name="arrow-right" />

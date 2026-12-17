@@ -10,7 +10,7 @@ interface Props {
 const { eyebrow, title, text, as: Heading = "h2" } = Astro.props;
 ---
 
-<div class="max-w-2xl">
+<div class="reveal max-w-2xl">
     <p class="eyebrow">{eyebrow}</p>
     <Heading
         class:list={[

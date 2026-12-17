@@ -10,10 +10,7 @@ interface Props {
 const { id, name, icon, category, tagline } = Astro.props.project;
 ---
 
-<a
-    href={`/projects/#${id}`}
-    class="card group flex flex-col transition-colors hover:border-accent/50 focus-visible:border-accent"
->
+<a href={`/projects/#${id}`} class="card card-link reveal group flex flex-col">
     <div class="flex items-center justify-between">
         <span class="icon-tile">
             <Icon name={icon} />

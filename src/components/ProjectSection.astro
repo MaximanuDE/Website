@@ -10,7 +10,7 @@ interface Props {
 const { id, name, icon, category, description, links } = Astro.props.project;
 ---
 
-<article id={id} class="grid gap-4 py-10 first:pt-0 last:pb-0 md:grid-cols-[16rem_1fr] md:gap-12">
+<article id={id} class="reveal grid gap-4 py-10 first:pt-0 last:pb-0 md:grid-cols-[16rem_1fr] md:gap-12">
     <div class="flex items-center gap-4 md:items-start">
         <span class="icon-tile">
             <Icon name={icon} />

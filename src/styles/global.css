@@ -1,29 +1,36 @@
 @import "tailwindcss";
 
 /*
-   Colors are semantic tokens (bg, surface, fg, muted, line, accent).
+   Colors are semantic tokens (bg, surface, fg, muted, line, accent, accent-2).
    Each theme sets them once, so markup uses `bg-surface` or `text-muted`
    and never needs separate `dark:` classes for colors.
+   The palette comes from the logo: navy-tinted neutrals, blue, and sky blue for gradients.
 */
 
 :root {
-    --bg: #fafafa;
+    --bg: #f6f8fc;
     --surface: #ffffff;
-    --fg: #0a0a0a;
-    --muted: #666666;
-    --line: #e5e5e5;
-    --accent: #2563eb;
+    --fg: #0b1424;
+    --muted: #586377;
+    --line: #e1e6ef;
+    --accent: #2f6aea;
+    /* Second gradient color; only for decoration and large text. */
+    --accent-2: #0891b2;
+    /* Text on an accent background. */
+    --on-accent: #ffffff;
 
     color-scheme: light;
 }
 
 [data-theme="dark"] {
-    --bg: #0a0a0a;
-    --surface: #141414;
-    --fg: #f5f5f5;
-    --muted: #a1a1a1;
-    --line: #262626;
-    --accent: #60a5fa;
+    --bg: #070b14;
+    --surface: #0e1421;
+    --fg: #e8eefa;
+    --muted: #8e9ab1;
+    --line: #1d2638;
+    --accent: #5b9cf8;
+    --accent-2: #58c4f8;
+    --on-accent: #061021;
 
     color-scheme: dark;
 }
@@ -37,10 +44,44 @@
     --color-muted: var(--muted);
     --color-line: var(--line);
     --color-accent: var(--accent);
+    --color-accent-2: var(--accent-2);
+    --color-on-accent: var(--on-accent);
 
     /* Set by <Font /> in BaseLayout, from the fonts in astro.config.mjs. */
     --font-sans: var(--font-geist);
     --font-mono: var(--font-geist-mono);
+
+    /* Entrance of the page header: fade in while moving up a little. Delay with [animation-delay:…]. */
+    --animate-fade-up: fade-up 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    /* Slow drift of the glows behind headers. */
+    --animate-drift: drift 18s ease-in-out infinite alternate;
+}
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        translate: 0 0.75rem;
+    }
+}
+
+@keyframes drift {
+    to {
+        transform: translate(3rem, 2rem) scale(1.1);
+    }
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        translate: 0 1.5rem;
+    }
+}
+
+@keyframes header-shade {
+    to {
+        border-color: var(--line);
+        background-color: color-mix(in oklab, var(--bg) 85%, transparent);
+    }
 }
 
 @utility container {
@@ -59,10 +100,44 @@
     mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, black 30%, transparent 75%);
 }
 
-/* Pages cross-fade when navigating, where the browser supports it. */
+/* Text filled with the blue-to-sky gradient of the logo. */
+@utility text-gradient {
+    background-image: linear-gradient(100deg, var(--accent), var(--accent-2));
+    background-clip: text;
+    color: transparent;
+}
+
+/*
+   Motion. Everything here is skipped when the visitor asks for less motion,
+   and features a browser doesn't support simply leave the content still.
+*/
 @media (prefers-reduced-motion: no-preference) {
+    /* Pages cross-fade when navigating. */
     @view-transition {
         navigation: auto;
+    }
+
+    /* Elements marked with .reveal fade in as they scroll into view. No JavaScript involved. */
+    @supports (animation-timeline: view()) {
+        .reveal {
+            /* Longhands on purpose: the CSS minifier drops the shorthand next to animation-timeline. */
+            animation-name: reveal;
+            animation-timing-function: linear;
+            animation-fill-mode: both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 60%;
+        }
+
+        /* The header starts clear and gets its line and background once the page scrolls. */
+        .site-header {
+            border-color: transparent;
+            background-color: transparent;
+            animation-name: header-shade;
+            animation-timing-function: linear;
+            animation-fill-mode: both;
+            animation-timeline: scroll();
+            animation-range: 0 6rem;
+        }
     }
 }
 
@@ -127,34 +202,50 @@
         }
     }
 
-    /* An icon in a small framed square. */
+    /* An icon in a small framed square, tinted with the accent color. */
     .icon-tile {
-        @apply grid size-10 shrink-0 place-items-center rounded-lg border border-line bg-bg text-lg text-accent;
+        @apply grid size-10 shrink-0 place-items-center rounded-lg border border-accent/20 bg-accent/10 text-lg text-accent;
     }
 
     /* Soft colored light behind a section; give it a position, size and color. */
     .glow {
-        @apply pointer-events-none absolute rounded-full blur-3xl;
+        @apply pointer-events-none absolute rounded-full blur-3xl motion-safe:animate-drift;
     }
 
     .btn {
-        @apply inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition-colors;
+        @apply inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition duration-200 active:scale-[0.98];
     }
 
     .btn-primary {
-        @apply bg-fg text-bg hover:bg-fg/85;
+        @apply bg-accent text-on-accent shadow-[0_8px_24px_-10px] shadow-accent/70 hover:-translate-y-px hover:brightness-110;
     }
 
     .btn-secondary {
-        @apply border border-line bg-surface text-fg hover:border-fg/30;
+        @apply border border-line bg-surface text-fg hover:border-accent/40;
     }
 
     .card {
-        @apply rounded-xl border border-line bg-surface p-6;
+        @apply rounded-2xl border border-line bg-surface p-6;
     }
 
+    /* A whole card that is a link: lifts a little and picks up the accent on hover. */
+    .card-link {
+        @apply transition duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-[0_16px_40px_-20px] hover:shadow-accent/50 focus-visible:border-accent;
+    }
+
+    /* Menu link; the current page and hover get a short accent line below. */
     .nav-link {
-        @apply block rounded-lg px-3 py-2 text-muted transition-colors hover:text-fg aria-[current=page]:font-medium aria-[current=page]:text-fg;
+        @apply relative block rounded-lg px-3 py-2 text-muted transition-colors hover:text-fg aria-[current=page]:text-fg;
+
+        &::after {
+            content: "";
+            @apply absolute inset-x-3 bottom-1 h-px origin-left scale-x-0 bg-accent transition-transform duration-300;
+        }
+
+        &:hover::after,
+        &[aria-current="page"]::after {
+            @apply scale-x-100;
+        }
     }
 
     .icon-btn {
@@ -183,7 +274,7 @@
         }
 
         & a {
-            @apply text-fg underline underline-offset-4 hover:text-accent;
+            @apply text-fg underline decoration-accent/40 underline-offset-4 hover:text-accent hover:decoration-accent;
         }
 
         & strong {
