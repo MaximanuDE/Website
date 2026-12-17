@@ -85,6 +85,12 @@ export const projects: Project[] = [
             en: "A Minecraft server network built around community and gameplay, run by Maximanu.DE.",
             de: "Ein Minecraft-Servernetzwerk rund um Community und Gameplay, betrieben von Maximanu.DE.",
         },
-        links: [],
+        links: [
+            {
+                label: { en: "Visit SolunaMC", de: "SolunaMC besuchen" },
+                href: "https://solunamc.de",
+                icon: "external-link",
+            },
+        ],
     },
 ];
