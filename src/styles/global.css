@@ -4,16 +4,16 @@
    Colors are semantic tokens (bg, surface, fg, muted, line, accent, accent-2).
    Each theme sets them once, so markup uses `bg-surface` or `text-muted`
    and never needs separate `dark:` classes for colors.
-   The palette comes from the logo: navy-tinted neutrals, blue, and sky blue for gradients.
+   Neutral grays with only a hint of cool; the color comes from the logo's blue and sky blue.
 */
 
 :root {
-    --bg: #f6f8fc;
+    --bg: #f7f7f8;
     --surface: #ffffff;
-    --fg: #0b1424;
-    --muted: #586377;
-    --line: #e1e6ef;
-    --accent: #2f6aea;
+    --fg: #0e0f12;
+    --muted: #5e6168;
+    --line: #e4e5e8;
+    --accent: #2a63e0;
     /* Second gradient color; only for decoration and large text. */
     --accent-2: #0891b2;
     /* Text on an accent background. */
@@ -23,11 +23,11 @@
 }
 
 [data-theme="dark"] {
-    --bg: #070b14;
-    --surface: #0e1421;
-    --fg: #e8eefa;
-    --muted: #8e9ab1;
-    --line: #1d2638;
+    --bg: #09090b;
+    --surface: #131416;
+    --fg: #ededef;
+    --muted: #9b9da4;
+    --line: #26272b;
     --accent: #5b9cf8;
     --accent-2: #58c4f8;
     --on-accent: #061021;
