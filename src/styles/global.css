@@ -57,10 +57,11 @@
     --animate-drift: drift 18s ease-in-out infinite alternate;
 }
 
+/* Entrance and scroll-in animations move with transform, so hover effects (which use translate) stay smooth. */
 @keyframes fade-up {
     from {
         opacity: 0;
-        translate: 0 0.75rem;
+        transform: translateY(0.75rem);
     }
 }
 
@@ -73,7 +74,7 @@
 @keyframes reveal {
     from {
         opacity: 0;
-        translate: 0 1.5rem;
+        transform: translateY(1.5rem);
     }
 }
 
@@ -230,7 +231,7 @@
 
     /* A whole card that is a link: lifts a little and picks up the accent on hover. */
     .card-link {
-        @apply transition duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-[0_16px_40px_-20px] hover:shadow-accent/50 focus-visible:border-accent;
+        @apply transition duration-500 ease-out hover:-translate-y-0.5 hover:border-accent/30 hover:shadow-[0_16px_40px_-24px] hover:shadow-accent/40 focus-visible:border-accent;
     }
 
     /* Menu link; the current page and hover get a short accent line below. */
