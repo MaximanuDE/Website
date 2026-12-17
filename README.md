@@ -33,7 +33,7 @@ src/
     BaseLayout.astro  <head>, meta tags, theme script, header and footer
     LegalLayout.astro Long-form text pages (imprint, privacy)
   components/         Header, Footer, PageHeader, SectionHeader, ProjectCard,
-                      ProjectSection, FeatureCard, Icon
+                      ProjectSection, Icon
   data/
     site.ts           Site name, navigation, contact links
     projects.ts       All projects: texts, features, facts and links (home + /projects/)

@@ -25,7 +25,6 @@ export interface Project {
     tagline: string;
     /** A short paragraph, for the projects page. */
     description: string;
-    tags: string[];
     /** The first link is the main one. */
     links: ProjectLink[];
     features?: ProjectFeature[];
@@ -44,12 +43,9 @@ export const projects: Project[] = [
         tagline: "A lightweight lobby plugin for Paper and Folia networks.",
         description:
             "A hub plugin for servers behind a BungeeCord or Velocity proxy: server and lobby selectors with live player counts, hub PvP, double jump, launchpads and full lobby protection. Every item, menu, text and sound is configurable.",
-        tags: ["Java", "Paper", "Folia", "GPL-3.0"],
         links: [
             { label: "Download on Modrinth", href: "https://modrinth.com/plugin/mlobbysystem", icon: "download" },
             { label: "Source code", href: "https://github.com/MaximanuDE/LobbySystem", icon: "github" },
-            { label: "Wiki", href: "https://github.com/MaximanuDE/LobbySystem/wiki", icon: "book" },
-            { label: "Report a bug", href: "https://github.com/MaximanuDE/LobbySystem/issues", icon: "bug" },
         ],
         features: [
             {
@@ -99,7 +95,6 @@ export const projects: Project[] = [
         tagline: "Small browser tools that run entirely on your device.",
         description:
             "A growing set of tools for everyday tasks that don't need an account, a server or your data leaving your device. Everything runs client-side: open a page and it works.",
-        tags: ["JavaScript", "Privacy", "No tracking"],
         links: [
             { label: "Open ShadeTools", href: "https://shadetools.maximanu.de", icon: "box-arrow-up-right" },
             { label: "Source code", href: "https://github.com/MaximanuDE/ShadeTools", icon: "github" },
@@ -135,7 +130,6 @@ export const projects: Project[] = [
         tagline: "A Minecraft network built around community and gameplay.",
         description:
             "A Minecraft server network built around community, gameplay and unique experiences, run and maintained by Maximanu.DE.",
-        tags: ["Minecraft", "Network", "Community"],
         links: [],
     },
 ];

@@ -35,7 +35,6 @@ export interface ContactChannel {
     href: string;
     /** The address as shown to the visitor. */
     display: string;
-    action: string;
     external?: boolean;
 }
 
@@ -46,7 +45,6 @@ export const contactChannels: ContactChannel[] = [
         bestFor: "Questions, collaboration, and privacy or legal requests.",
         href: `mailto:${site.email}`,
         display: site.email,
-        action: "Write an email",
     },
     {
         icon: "github",
@@ -54,7 +52,6 @@ export const contactChannels: ContactChannel[] = [
         bestFor: "Bug reports and feature requests for the plugins and tools.",
         href: site.github,
         display: displayUrl(site.github),
-        action: "Open GitHub",
         external: true,
     },
     {
@@ -63,7 +60,6 @@ export const contactChannels: ContactChannel[] = [
         bestFor: "The community, quick questions and news.",
         href: site.discord,
         display: displayUrl(site.discord),
-        action: "Join the server",
         external: true,
     },
 ];

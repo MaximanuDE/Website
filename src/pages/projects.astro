@@ -2,7 +2,6 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import PageHeader from "@/components/PageHeader.astro";
 import ProjectSection from "@/components/ProjectSection.astro";
-import Icon from "@/components/Icon.astro";
 import { projects } from "@/data/projects";
 ---
 
@@ -13,17 +12,8 @@ import { projects } from "@/data/projects";
     <PageHeader
         eyebrow="Projects"
         title="Plugins, tools and a network."
-        text="Everything Maximanu.DE builds and runs, with what it does, where it runs and where to get it."
-    >
-        <nav aria-label="Projects" class="mt-10 flex flex-wrap gap-2">
-            {projects.map((project) => (
-                <a href={`#${project.id}`} class="btn btn-secondary py-2">
-                    <Icon name={project.icon} class="text-accent" />
-                    {project.name}
-                </a>
-            ))}
-        </nav>
-    </PageHeader>
+        text="Everything Maximanu.DE builds and runs, and where to get it."
+    />
 
     <div class="section container divide-y divide-line">
         {projects.map((project) => (

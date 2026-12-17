@@ -2,10 +2,8 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import SectionHeader from "@/components/SectionHeader.astro";
 import ProjectCard from "@/components/ProjectCard.astro";
-import FeatureCard from "@/components/FeatureCard.astro";
 import Icon from "@/components/Icon.astro";
 import { getProject, mlobbyVersions, projects, shadeToolsCount } from "@/data/projects";
-import { site } from "@/data/site";
 import { getModrinthStats } from "@/lib/modrinth";
 
 const lobbySlug = getProject("mlobbysystem").modrinth;
@@ -46,10 +44,6 @@ const stats = [
                     Explore projects
                     <Icon name="arrow-right" />
                 </a>
-                <a href={site.github} class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
-                    <Icon name="github" />
-                    GitHub
-                </a>
             </div>
         </div>
     </section>
@@ -68,47 +62,12 @@ const stats = [
 
     <!-- Projects -->
     <section class="section container">
-        <div class="flex flex-wrap items-end justify-between gap-6">
-            <SectionHeader
-                eyebrow="Projects"
-                title="What's being built"
-                text="A lobby plugin for Minecraft networks, a set of privacy-first browser tools and a Minecraft network of its own."
-            />
-            <a href="/projects/" class="btn btn-secondary">
-                All projects
-                <Icon name="arrow-right" />
-            </a>
-        </div>
+        <SectionHeader eyebrow="Projects" title="What's being built" />
 
         <div class="mt-12 grid gap-4 md:grid-cols-3">
             {projects.map((project) => (
                 <ProjectCard project={project} />
             ))}
-        </div>
-    </section>
-
-    <!-- Principles -->
-    <section class="border-t border-line bg-surface">
-        <div class="section container">
-            <SectionHeader
-                eyebrow="Principles"
-                title="Lightweight, private, open"
-                text="Three rules that every project here follows."
-            />
-
-            <div class="mt-12 grid gap-4 md:grid-cols-3">
-                <FeatureCard icon="feather" title="Lightweight">
-                    Plugins that don't slow your server down and pages without a pile of scripts. If it isn't needed, it
-                    doesn't ship.
-                </FeatureCard>
-                <FeatureCard icon="shield-lock" title="Private by default">
-                    No tracking and no accounts. ShadeTools runs fully in your browser, and this site loads nothing from
-                    third parties.
-                </FeatureCard>
-                <FeatureCard icon="code-slash" title="Open source">
-                    The code is on GitHub. MLobbySystem is GPL-3.0, so you can read it, change it and build it yourself.
-                </FeatureCard>
-            </div>
         </div>
     </section>
 </BaseLayout>
