@@ -1,0 +1,56 @@
+# Maximanu.DE
+
+The website of [Maximanu.DE](https://maximanu.de).
+
+Built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com),
+written in TypeScript and hosted on [Cloudflare](https://developers.cloudflare.com/workers/static-assets/).
+The output is plain static HTML with a few lines of JavaScript (theme toggle, mobile menu).
+Fonts ([Geist](https://vercel.com/font)) and icons ([Bootstrap Icons](https://icons.getbootstrap.com))
+are served from the site itself, so a visit makes no requests to other servers.
+
+## Development
+
+Requires Node.js 26 (see `.nvmrc`).
+
+```sh
+npm install
+npm run dev      # local preview with live reload on http://localhost:4321
+npm run check    # type-check the components and pages
+npm run build    # type-check, then build into dist/
+npm run preview  # serve the production build locally
+```
+
+## Structure
+
+```text
+src/
+  pages/              One file per page; the file name is the URL (about.astro → /about/)
+  layouts/
+    BaseLayout.astro  <head>, meta tags, theme script, header and footer
+    LegalLayout.astro Long-form text pages (imprint, privacy)
+  components/         Header, Footer, PageHeader, FeatureCard, ProjectCard, Icon
+  data/
+    site.ts           Site name, navigation, contact links
+    projects.ts       The projects on /projects/
+  lib/icons.ts        Icon names, type-checked
+  styles/global.css   Tailwind setup, color tokens, shared component classes
+public/               Files copied as-is (favicon, social image, robots.txt)
+astro.config.mjs      Site URL, sitemap, Tailwind
+wrangler.jsonc        Cloudflare config: serves dist/ with 404.html for unknown paths
+```
+
+### Common changes
+
+- **Add a page:** create `src/pages/name.astro` using `BaseLayout`. It's added to the
+  sitemap automatically. For the menu, add it to `nav` in `src/data/site.ts`.
+- **Add a project:** add an entry to `src/data/projects.ts`.
+- **Use an icon:** `<Icon name="github" />` with any name from
+  [Bootstrap Icons](https://icons.getbootstrap.com). An unknown name fails the build.
+
+## Deployment
+
+Cloudflare builds and publishes every push to `main`:
+
+- Build command: `npm run build`
+- Output directory: `dist`
+- Node.js version: taken from `.nvmrc`

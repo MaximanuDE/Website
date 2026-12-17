@@ -1,0 +1,23 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHeader from "@/components/PageHeader.astro";
+
+interface Props {
+    title: string;
+    description: string;
+    eyebrow: string;
+    text: string;
+}
+
+const { title, description, eyebrow, text } = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+    <PageHeader eyebrow={eyebrow} title={title} text={text} />
+
+    <section class="container pb-24 sm:pb-32">
+        <div class="prose max-w-3xl">
+            <slot />
+        </div>
+    </section>
+</BaseLayout>

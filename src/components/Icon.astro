@@ -1,0 +1,39 @@
+---
+/*
+   A Bootstrap Icon, rendered as inline SVG at build time.
+   No icon font and no request to a CDN: only the icons a page uses end up in it.
+   Icon names: https://icons.getbootstrap.com
+*/
+import type { HTMLAttributes } from "astro/types";
+import { getIconData, iconToSVG } from "@iconify/utils";
+import { icons, type IconName } from "@/lib/icons";
+
+interface Props extends HTMLAttributes<"svg"> {
+    name: IconName;
+    /** Accessible name. Without it the icon is decorative and hidden from screen readers. */
+    label?: string;
+}
+
+const { name, label, class: className, ...rest } = Astro.props;
+
+const data = getIconData(icons, name);
+if (!data) {
+    throw new Error(`Unknown icon "${name}"`);
+}
+
+const { body, attributes } = iconToSVG(data, { height: "1em" });
+---
+
+<svg
+    {...rest}
+    xmlns="http://www.w3.org/2000/svg"
+    width={attributes.width}
+    height={attributes.height}
+    viewBox={attributes.viewBox}
+    fill="currentColor"
+    class:list={["shrink-0", className]}
+    aria-hidden={label ? undefined : "true"}
+    role={label ? "img" : undefined}
+    aria-label={label}
+    set:html={body}
+/>

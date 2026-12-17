@@ -1,0 +1,132 @@
+---
+import Icon from "@/components/Icon.astro";
+import { nav, site } from "@/data/site";
+
+const current = Astro.url.pathname.replace(/\/?$/, "/");
+---
+
+<header class="sticky top-0 z-50 border-b border-line bg-bg/80 backdrop-blur">
+    <!--
+        One nav for all screen sizes. On small screens it wraps below the
+        brand row and opens and closes by animating its grid row.
+    -->
+    <div class="container flex flex-wrap items-center gap-x-6 py-3">
+        <a href="/" class="mr-auto flex items-center gap-2 font-semibold tracking-tight md:mr-0">
+            <span class="size-2 rounded-full bg-accent"></span>
+            {site.name}
+        </a>
+
+        <nav
+            id="site-nav"
+            aria-label="Main"
+            class="invisible order-last grid basis-full grid-rows-[0fr] transition-[grid-template-rows,visibility] duration-300 motion-reduce:transition-none data-open:visible data-open:grid-rows-[1fr] md:visible md:order-none md:ml-auto md:basis-auto md:grid-rows-[1fr]"
+        >
+            <ul class="-mx-3 flex min-h-0 flex-col overflow-hidden pt-2 text-sm md:mx-0 md:flex-row md:gap-1 md:pt-0">
+                {
+                    nav.map((link) => (
+                        <li>
+                            <a
+                                href={link.href}
+                                class="nav-link"
+                                aria-current={link.href === current ? "page" : undefined}
+                            >
+                                {link.label}
+                            </a>
+                        </li>
+                    ))
+                }
+            </ul>
+        </nav>
+
+        <div class="flex items-center gap-1">
+            <a href={site.github} class="icon-btn" target="_blank" rel="noopener noreferrer">
+                <Icon name="github" label={`${site.name} on GitHub`} />
+            </a>
+
+            <button id="theme-toggle" type="button" class="icon-btn" aria-label="Dark theme" aria-pressed="false">
+                <Icon name="moon" class="dark:hidden" />
+                <Icon name="sun" class="hidden dark:inline-block" />
+            </button>
+
+            <button
+                id="menu-toggle"
+                type="button"
+                class="icon-btn md:hidden"
+                aria-controls="site-nav"
+                aria-expanded="false"
+                aria-label="Menu"
+            >
+                <Icon name="list" class="text-lg" />
+            </button>
+        </div>
+    </div>
+</header>
+
+<script>
+    const root = document.documentElement;
+
+    // Theme toggle. The initial theme is set by the inline script in the <head>.
+    const themeToggle = document.querySelector<HTMLButtonElement>("#theme-toggle")!;
+    const syncThemeToggle = () => themeToggle.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
+    syncThemeToggle();
+
+    function storedTheme(): string | null {
+        try {
+            return localStorage.getItem("theme");
+        } catch {
+            return null;
+        }
+    }
+
+    themeToggle.addEventListener("click", () => {
+        const theme = root.dataset.theme === "dark" ? "light" : "dark";
+        root.dataset.theme = theme;
+        syncThemeToggle();
+        try {
+            localStorage.setItem("theme", theme);
+        } catch {
+            // Storage is blocked: the choice lasts until the next page.
+        }
+    });
+
+    // Follow the system theme until the visitor picks one.
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (event) => {
+        if (!storedTheme()) {
+            root.dataset.theme = event.matches ? "dark" : "light";
+            syncThemeToggle();
+        }
+    });
+
+    // Mobile menu: the button toggles it; Escape, a click outside or a link closes it.
+    const menuToggle = document.querySelector<HTMLButtonElement>("#menu-toggle")!;
+    const siteNav = document.querySelector<HTMLElement>("#site-nav")!;
+
+    function setMenu(open: boolean) {
+        siteNav.toggleAttribute("data-open", open);
+        menuToggle.setAttribute("aria-expanded", String(open));
+    }
+
+    const menuIsOpen = () => siteNav.hasAttribute("data-open");
+
+    menuToggle.addEventListener("click", () => setMenu(!menuIsOpen()));
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && menuIsOpen()) {
+            setMenu(false);
+            menuToggle.focus();
+        }
+    });
+
+    document.addEventListener("click", (event) => {
+        const target = event.target as Node;
+        if (menuIsOpen() && !siteNav.contains(target) && !menuToggle.contains(target)) {
+            setMenu(false);
+        }
+    });
+
+    siteNav.addEventListener("click", (event) => {
+        if ((event.target as Element).closest("a")) {
+            setMenu(false);
+        }
+    });
+</script>

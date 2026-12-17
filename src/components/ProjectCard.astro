@@ -1,0 +1,32 @@
+---
+import Icon from "@/components/Icon.astro";
+import type { Project } from "@/data/projects";
+
+interface Props {
+    project: Project;
+}
+
+const { name, icon, status, description, tags, href, linkLabel } = Astro.props.project;
+---
+
+<article class="card flex flex-col">
+    <div class="flex items-center justify-between">
+        <Icon name={icon} class="text-xl text-accent" />
+        <span class="tag">{status}</span>
+    </div>
+
+    <h2 class="mt-4 text-lg font-semibold">{name}</h2>
+    <p class="mt-2 text-sm leading-6 text-muted">{description}</p>
+    <!-- mt-auto keeps tags and link at the bottom, so links line up across cards. -->
+    <p class="mt-auto pt-4 font-mono text-xs text-muted">{tags.join(" · ")}</p>
+
+    <a
+        href={href}
+        class="mt-6 inline-flex items-center gap-1.5 self-start text-sm font-medium hover:text-accent"
+        target="_blank"
+        rel="noopener noreferrer"
+    >
+        {linkLabel}
+        <Icon name="arrow-up-right" />
+    </a>
+</article>

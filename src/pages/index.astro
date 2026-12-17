@@ -1,0 +1,65 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import FeatureCard from "@/components/FeatureCard.astro";
+import Icon from "@/components/Icon.astro";
+---
+
+<BaseLayout
+    description="Maximanu.DE: the SolunaMC network, lightweight Minecraft plugins and privacy-friendly browser tools."
+>
+    <section class="container pt-24 pb-20 sm:pt-36 sm:pb-28">
+        <p class="flex items-center gap-2 font-mono text-sm text-muted">
+            <span class="size-1.5 rounded-full bg-accent"></span>
+            gaming · web tools · other software
+        </p>
+
+        <h1 class="mt-6 max-w-3xl text-5xl font-semibold tracking-tight text-balance sm:text-7xl">
+            Simple things, built well.
+        </h1>
+
+        <p class="mt-6 max-w-xl text-lg text-muted">
+            Maximanu.DE runs the SolunaMC network, makes lightweight Minecraft plugins and builds privacy-friendly
+            browser tools. No bloat, no nonsense.
+        </p>
+
+        <div class="mt-10 flex flex-wrap gap-3">
+            <a href="/projects/" class="btn btn-primary">
+                Explore projects
+                <Icon name="arrow-right" />
+            </a>
+            <a href="/about/" class="btn btn-secondary">About</a>
+        </div>
+    </section>
+
+    <section class="container pb-20 sm:pb-28">
+        <h2 class="font-mono text-sm text-muted">What's here</h2>
+
+        <div class="mt-6 grid gap-4 sm:grid-cols-3">
+            <FeatureCard icon="controller" title="Minecraft network">
+                SolunaMC, a server network built around community and gameplay.
+            </FeatureCard>
+            <FeatureCard icon="plug" title="Plugins & mods">
+                Lightweight Minecraft plugins on Modrinth, starting with MLobbySystem.
+            </FeatureCard>
+            <FeatureCard icon="tools" title="Browser tools">
+                ShadeTools: handy little helpers that run entirely in your browser.
+            </FeatureCard>
+        </div>
+    </section>
+
+    <section class="container pb-24 sm:pb-32">
+        <div class="card flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between sm:p-10">
+            <div>
+                <h2 class="text-2xl font-semibold tracking-tight">Got a question?</h2>
+                <p class="mt-2 text-muted">
+                    Bug report, idea or just want to say hi? Email, GitHub or Discord, pick your favorite.
+                </p>
+            </div>
+
+            <a href="/contact/" class="btn btn-primary shrink-0 self-start sm:self-auto">
+                Get in touch
+                <Icon name="arrow-right" />
+            </a>
+        </div>
+    </section>
+</BaseLayout>

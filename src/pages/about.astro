@@ -1,0 +1,48 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHeader from "@/components/PageHeader.astro";
+import FeatureCard from "@/components/FeatureCard.astro";
+
+const stack = ["HTML", "CSS", "JavaScript / TypeScript", "Java", "Rust", "Python", "Docker"];
+---
+
+<BaseLayout
+    title="About"
+    description="What Maximanu.DE is about: simple, lightweight projects for Minecraft and the web."
+>
+    <PageHeader
+        eyebrow="About"
+        title="Keep it simple."
+        text="Maximanu.DE is the home of a handful of projects: a Minecraft network, server plugins and a set of browser tools."
+    />
+
+    <section class="container pb-16">
+        <p class="max-w-2xl leading-7 text-muted">
+            They all follow the same idea: do one thing, do it well and skip the bloat. Made in Germany.
+        </p>
+
+        <h2 class="mt-12 font-mono text-sm text-muted">Stack</h2>
+        <ul class="mt-4 flex flex-wrap gap-2">
+            {stack.map((item) => <li class="tag">{item}</li>)}
+        </ul>
+    </section>
+
+    <section class="container pb-24 sm:pb-32">
+        <h2 class="font-mono text-sm text-muted">Principles</h2>
+
+        <div class="mt-6 grid gap-4 sm:grid-cols-2">
+            <FeatureCard icon="feather" title="Lightweight">
+                Small plugins, small pages. If it isn't needed, it doesn't ship.
+            </FeatureCard>
+            <FeatureCard icon="shield-lock" title="Private by default">
+                ShadeTools runs fully on your device: no accounts, no tracking, no servers.
+            </FeatureCard>
+            <FeatureCard icon="controller" title="Made for Minecraft">
+                From SolunaMC to MLobbySystem, a lot here revolves around Minecraft.
+            </FeatureCard>
+            <FeatureCard icon="hdd-network" title="Infrastructure & servers">
+                Keeping SolunaMC and everything else up and running behind the scenes.
+            </FeatureCard>
+        </div>
+    </section>
+</BaseLayout>
