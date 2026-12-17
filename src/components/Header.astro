@@ -1,5 +1,7 @@
 ---
+import { Image } from "astro:assets";
 import Icon from "@/components/Icon.astro";
+import logo from "@/assets/logo.png";
 import { nav, site } from "@/data/site";
 
 const current = Astro.url.pathname.replace(/\/?$/, "/");
@@ -12,7 +14,7 @@ const current = Astro.url.pathname.replace(/\/?$/, "/");
     -->
     <div class="container flex flex-wrap items-center gap-x-6 py-3">
         <a href="/" class="mr-auto flex items-center gap-2 font-semibold tracking-tight md:mr-0">
-            <span class="size-2 rounded-full bg-accent"></span>
+            <Image src={logo} alt="" width={26} densities={[1, 2, 3]} loading="eager" class="h-auto w-6.5" />
             {site.name}
         </a>
 

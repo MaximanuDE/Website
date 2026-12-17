@@ -3,7 +3,7 @@ import type { IconName } from "@/lib/icons";
 export const site = {
     name: "Maximanu.DE",
     url: "https://maximanu.de",
-    themeColor: "#ea580c",
+    themeColor: "#2563eb",
     email: "solunamcde@gmail.com",
     github: "https://github.com/MaximanuDE",
     discord: "https://dsc.gg/maximanu",

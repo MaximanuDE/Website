@@ -1,4 +1,9 @@
 ---
+/*
+   Layout for long-form text pages (imprint, privacy).
+   With `toc`, every <h2> in the page gets an id and is listed in a table of
+   contents above the text, so the page itself only needs plain <h2> headings.
+*/
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import PageHeader from "@/components/PageHeader.astro";
 
@@ -7,17 +12,50 @@ interface Props {
     description: string;
     eyebrow: string;
     text: string;
+    /** Show a table of contents built from the h2 headings. */
+    toc?: boolean;
 }
 
-const { title, description, eyebrow, text } = Astro.props;
+const { title, description, eyebrow, text, toc = false } = Astro.props;
+
+let html = await Astro.slots.render("default");
+const sections: { id: string; label: string }[] = [];
+
+if (toc) {
+    const slugify = (value: string) =>
+        value
+            .replace(/<[^>]+>|&[a-z]+;/gi, "")
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-|-$/g, "");
+
+    html = html.replace(/<h2>(.*?)<\/h2>/g, (_, label: string) => {
+        const id = slugify(label);
+        sections.push({ id, label });
+        return `<h2 id="${id}">${label}</h2>`;
+    });
+}
 ---
 
 <BaseLayout title={title} description={description}>
     <PageHeader eyebrow={eyebrow} title={title} text={text} />
 
     <section class="container pb-24 sm:pb-32">
-        <div class="prose max-w-3xl">
-            <slot />
-        </div>
+        {
+            sections.length > 0 && (
+                <nav aria-label="Contents" class="card mb-14 max-w-3xl">
+                    <h2 class="font-mono text-sm text-muted">Contents</h2>
+                    <ol class="mt-4 text-sm sm:columns-2 sm:gap-x-8">
+                        {sections.map((section) => (
+                            <li class="mb-2 break-inside-avoid">
+                                <a href={`#${section.id}`} class="text-muted hover:text-fg" set:html={section.label} />
+                            </li>
+                        ))}
+                    </ol>
+                </nav>
+            )
+        }
+
+        <div class="prose max-w-3xl" set:html={html} />
     </section>
 </BaseLayout>
