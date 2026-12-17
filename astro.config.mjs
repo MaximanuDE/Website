@@ -33,22 +33,25 @@ export default defineConfig({
         germanNotFound,
     ],
 
-    // Fonts come from the installed Fontsource packages and are served from the site itself.
-    // Astro adds size-matched fallback fonts, so text doesn't jump when the web font loads.
+    // Fonts are downloaded from Google Fonts when the site is built and then served from the site
+    // itself: visitors' browsers never connect to Google. Astro adds size-matched fallback fonts,
+    // so text doesn't jump when the web font loads.
     fonts: [
         {
-            provider: fontProviders.npm({ remote: false }),
-            name: "Geist Variable",
+            provider: fontProviders.google(),
+            name: "Geist",
             cssVariable: "--font-geist",
             weights: ["100 900"],
+            styles: ["normal"],
             subsets: ["latin", "latin-ext"],
             fallbacks: ["ui-sans-serif", "system-ui", "sans-serif"],
         },
         {
-            provider: fontProviders.npm({ remote: false }),
-            name: "Geist Mono Variable",
+            provider: fontProviders.google(),
+            name: "Geist Mono",
             cssVariable: "--font-geist-mono",
             weights: ["100 900"],
+            styles: ["normal"],
             subsets: ["latin", "latin-ext"],
             fallbacks: ["ui-monospace", "monospace"],
         },

@@ -16,8 +16,6 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
-    "@fontsource-variable/geist": "^5.3.1",
-    "@fontsource-variable/geist-mono": "^5.3.1",
     "@iconify-json/lucide": "^1.2.167",
     "@iconify-json/simple-icons": "^1.2.107",
     "@tailwindcss/vite": "^4.3.5",
