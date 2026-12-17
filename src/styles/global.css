@@ -1,6 +1,4 @@
 @import "tailwindcss";
-@import "@fontsource-variable/geist";
-@import "@fontsource-variable/geist-mono";
 
 /*
    Colors are semantic tokens (bg, surface, fg, muted, line, accent).
@@ -40,8 +38,9 @@
     --color-line: var(--line);
     --color-accent: var(--accent);
 
-    --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
-    --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+    /* Set by <Font /> in BaseLayout, from the fonts in astro.config.mjs. */
+    --font-sans: var(--font-geist);
+    --font-mono: var(--font-geist-mono);
 }
 
 @utility container {
@@ -58,6 +57,13 @@
     background-size: 3rem 3rem;
     background-position: center top;
     mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, black 30%, transparent 75%);
+}
+
+/* Pages cross-fade when navigating, where the browser supports it. */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
 }
 
 @layer base {

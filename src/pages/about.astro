@@ -67,20 +67,18 @@ const timeline = [
             <SectionHeader eyebrow="Focus" title="What's built here" />
 
             <div class="mt-12 grid gap-4 md:grid-cols-3">
-                {
-                    areas.map((area) => (
-                        <div class="card flex flex-col bg-bg">
-                            <Icon name={area.icon} class="text-xl text-accent" />
-                            <h3 class="mt-4 font-semibold">{area.title}</h3>
-                            <p class="mt-2 text-sm leading-6 text-muted">{area.text}</p>
-                            <ul class="mt-auto flex flex-wrap gap-1.5 pt-5">
-                                {area.stack.map((item) => (
-                                    <li class="tag">{item}</li>
-                                ))}
-                            </ul>
-                        </div>
-                    ))
-                }
+                {areas.map((area) => (
+                    <div class="card flex flex-col bg-bg">
+                        <Icon name={area.icon} class="text-xl text-accent" />
+                        <h3 class="mt-4 font-semibold">{area.title}</h3>
+                        <p class="mt-2 text-sm leading-6 text-muted">{area.text}</p>
+                        <ul class="mt-auto flex flex-wrap gap-1.5 pt-5">
+                            {area.stack.map((item) => (
+                                <li class="tag">{item}</li>
+                            ))}
+                        </ul>
+                    </div>
+                ))}
             </div>
         </div>
     </section>
@@ -90,16 +88,14 @@ const timeline = [
         <SectionHeader eyebrow="Timeline" title="How it got here" />
 
         <ol class="mt-12 max-w-2xl border-l border-line">
-            {
-                timeline.map((entry) => (
-                    <li class="relative pb-10 pl-8 last:pb-0">
-                        <span class="absolute top-1.5 -left-[5px] size-2.5 bg-accent" aria-hidden="true" />
-                        <p class="font-mono text-xs text-muted">{entry.date}</p>
-                        <h3 class="mt-1 font-semibold">{entry.title}</h3>
-                        <p class="mt-1 text-sm leading-6 text-muted">{entry.text}</p>
-                    </li>
-                ))
-            }
+            {timeline.map((entry) => (
+                <li class="relative pb-10 pl-8 last:pb-0">
+                    <span class="absolute top-1.5 -left-[5px] size-2.5 bg-accent" aria-hidden="true" />
+                    <p class="font-mono text-xs text-muted">{entry.date}</p>
+                    <h3 class="mt-1 font-semibold">{entry.title}</h3>
+                    <p class="mt-1 text-sm leading-6 text-muted">{entry.text}</p>
+                </li>
+            ))}
         </ol>
     </section>
 
@@ -115,7 +111,9 @@ const timeline = [
                     View projects
                     <Icon name="arrow-right" />
                 </a>
-                <a href="/contact/" class="btn btn-secondary">Contact</a>
+                <a href="/contact/" class="btn btn-secondary">
+                    Contact
+                </a>
             </div>
         </div>
     </section>

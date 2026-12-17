@@ -1,0 +1,16 @@
+{
+  "printWidth": 120,
+  "tabWidth": 4,
+  "plugins": ["prettier-plugin-astro", "prettier-plugin-tailwindcss"],
+  "tailwindStylesheet": "./src/styles/global.css",
+  "overrides": [
+    {
+      "files": "*.astro",
+      "options": { "parser": "astro" }
+    },
+    {
+      "files": ["*.json", "*.jsonc", "*.md", "*.yml"],
+      "options": { "tabWidth": 2 }
+    }
+  ]
+}

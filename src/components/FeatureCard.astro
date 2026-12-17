@@ -13,5 +13,7 @@ const { icon, title } = Astro.props;
 <div class="card">
     <Icon name={icon} class="text-xl text-accent" />
     <h3 class="mt-4 font-semibold">{title}</h3>
-    <p class="mt-2 text-sm leading-6 text-muted"><slot /></p>
+    <p class="mt-2 text-sm leading-6 text-muted">
+        <slot />
+    </p>
 </div>

@@ -7,16 +7,16 @@ const year = new Date().getFullYear();
 
 <footer class="border-t border-line">
     <div class="container flex flex-col gap-3 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-        <p>© {year} {site.name}</p>
+        <p>
+            © {year} {site.name}
+        </p>
 
         <nav aria-label="Legal" class="flex gap-6">
-            {
-                legalNav.map((link) => (
-                    <a href={link.href} class="hover:text-fg">
-                        {link.label}
-                    </a>
-                ))
-            }
+            {legalNav.map((link) => (
+                <a href={link.href} class="hover:text-fg">
+                    {link.label}
+                </a>
+            ))}
         </nav>
     </div>
 </footer>

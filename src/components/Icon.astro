@@ -5,8 +5,7 @@
    Icon names: https://icons.getbootstrap.com
 */
 import type { HTMLAttributes } from "astro/types";
-import { getIconData, iconToSVG } from "@iconify/utils";
-import { icons, type IconName } from "@/lib/icons";
+import { getIcon, type IconName } from "@/lib/icons";
 
 interface Props extends HTMLAttributes<"svg"> {
     name: IconName;
@@ -15,21 +14,15 @@ interface Props extends HTMLAttributes<"svg"> {
 }
 
 const { name, label, class: className, ...rest } = Astro.props;
-
-const data = getIconData(icons, name);
-if (!data) {
-    throw new Error(`Unknown icon "${name}"`);
-}
-
-const { body, attributes } = iconToSVG(data, { height: "1em" });
+const { body, viewBox } = getIcon(name);
 ---
 
 <svg
     {...rest}
     xmlns="http://www.w3.org/2000/svg"
-    width={attributes.width}
-    height={attributes.height}
-    viewBox={attributes.viewBox}
+    width="1em"
+    height="1em"
+    viewBox={viewBox}
     fill="currentColor"
     class:list={["shrink-0", className]}
     aria-hidden={label ? undefined : "true"}

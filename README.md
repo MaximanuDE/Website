@@ -15,7 +15,7 @@ Requires Node.js 26 (see `.nvmrc`).
 ```sh
 npm install
 npm run dev      # local preview with live reload on http://localhost:4321
-npm run check    # type-check the components and pages
+npm run check    # type-check the TypeScript files (.astro files are checked in the editor)
 npm run build    # type-check, then build into dist/
 npm run preview  # serve the production build locally
 ```

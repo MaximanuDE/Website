@@ -1,5 +1,6 @@
 ---
 import "@/styles/global.css";
+import { Font } from "astro:assets";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import { site } from "@/data/site";
@@ -17,6 +18,30 @@ const { title, description, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} - ${site.name}` : site.name;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const image = new URL("/og.png", Astro.site);
+
+// Structured data, so search engines know who runs the site and what it's called.
+const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Organization",
+            "@id": `${site.url}/#organization`,
+            name: site.name,
+            url: site.url,
+            logo: new URL("/icon-512.png", Astro.site).href,
+            email: site.email,
+            sameAs: [site.github, "https://modrinth.com/organization/maximanu.de"],
+        },
+        {
+            "@type": "WebSite",
+            "@id": `${site.url}/#website`,
+            name: site.name,
+            url: site.url,
+            inLanguage: "en",
+            publisher: { "@id": `${site.url}/#organization` },
+        },
+    ],
+};
 ---
 
 <!doctype html>
@@ -45,6 +70,10 @@ const image = new URL("/og.png", Astro.site);
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
         <link rel="sitemap" href="/sitemap-index.xml" />
+
+        <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+        <Font cssVariable="--font-geist" preload={[{ subset: "latin" }]} />
+        <Font cssVariable="--font-geist-mono" />
 
         <!--
             Runs before the page is drawn, so it never flashes in the wrong theme.

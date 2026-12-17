@@ -1,0 +1,10 @@
+# Opens a pull request when dependencies have updates, grouped into one per week.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      dependencies:
+        patterns: ["*"]

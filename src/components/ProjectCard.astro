@@ -25,7 +25,9 @@ const { id, name, icon, category, tagline, tags } = Astro.props.project;
     <p class="mt-2 text-sm leading-6 text-muted">{tagline}</p>
 
     <ul class="mt-auto flex flex-wrap gap-1.5 pt-5">
-        {tags.slice(0, 3).map((tag) => <li class="tag">{tag}</li>)}
+        {tags.slice(0, 3).map((tag) => (
+            <li class="tag">{tag}</li>
+        ))}
     </ul>
 
     <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-medium group-hover:text-accent">

@@ -17,19 +17,19 @@ import { site } from "@/data/site";
         text="Everything Maximanu.DE builds and runs, with what it does, where it runs and where to get it."
     >
         <nav aria-label="Projects" class="mt-10 flex flex-wrap gap-2">
-            {
-                projects.map((project) => (
-                    <a href={`#${project.id}`} class="btn btn-secondary py-2">
-                        <Icon name={project.icon} class="text-accent" />
-                        {project.name}
-                    </a>
-                ))
-            }
+            {projects.map((project) => (
+                <a href={`#${project.id}`} class="btn btn-secondary py-2">
+                    <Icon name={project.icon} class="text-accent" />
+                    {project.name}
+                </a>
+            ))}
         </nav>
     </PageHeader>
 
     <div class="container divide-y divide-line py-20 sm:py-24">
-        {projects.map((project) => <ProjectSection project={project} />)}
+        {projects.map((project) => (
+            <ProjectSection project={project} />
+        ))}
     </div>
 
     <section class="container pb-24 sm:pb-32">

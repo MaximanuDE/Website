@@ -19,17 +19,14 @@ const stats = [
 ].filter((stat) => !!stat);
 ---
 
-<BaseLayout
-    description="Maximanu.DE builds lightweight Minecraft plugins, privacy-first browser tools and the SolunaMC network."
->
+<BaseLayout description="Maximanu.DE builds lightweight Minecraft plugins, privacy-first browser tools and the SolunaMC network.">
     <!-- Hero -->
     <section class="relative overflow-hidden border-b border-line">
         <div class="bg-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
         <div
             class="pointer-events-none absolute -top-40 right-0 size-[36rem] rounded-full bg-accent/15 blur-3xl"
             aria-hidden="true"
-        >
-        </div>
+        ></div>
 
         <div class="relative container grid items-center gap-12 pt-20 pb-20 sm:pt-28 lg:grid-cols-[1fr_auto] lg:pb-28">
             <div>
@@ -73,14 +70,12 @@ const stats = [
     <!-- Stats -->
     <section class="border-b border-line">
         <dl class="container grid divide-line py-10 sm:grid-cols-3 sm:divide-x">
-            {
-                stats.map((stat) => (
-                    <div class="flex flex-col gap-1 py-4 sm:px-8 sm:py-0 sm:first:pl-0">
-                        <dt class="text-sm text-muted">{stat.label}</dt>
-                        <dd class="order-first font-mono text-3xl font-semibold tracking-tight">{stat.value}</dd>
-                    </div>
-                ))
-            }
+            {stats.map((stat) => (
+                <div class="flex flex-col gap-1 py-4 sm:px-8 sm:py-0 sm:first:pl-0">
+                    <dt class="text-sm text-muted">{stat.label}</dt>
+                    <dd class="order-first font-mono text-3xl font-semibold tracking-tight">{stat.value}</dd>
+                </div>
+            ))}
         </dl>
     </section>
 
@@ -99,7 +94,9 @@ const stats = [
         </div>
 
         <div class="mt-12 grid gap-4 md:grid-cols-3">
-            {projects.map((project) => <ProjectCard project={project} />)}
+            {projects.map((project) => (
+                <ProjectCard project={project} />
+            ))}
         </div>
     </section>
 
@@ -134,8 +131,7 @@ const stats = [
             <div
                 class="pointer-events-none absolute -right-20 -bottom-32 size-96 rounded-full bg-accent/40 blur-3xl"
                 aria-hidden="true"
-            >
-            </div>
+            ></div>
             <div class="relative flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
                 <div class="max-w-xl">
                     <h2 class="text-3xl font-semibold tracking-tight">Have an idea or found a bug?</h2>
