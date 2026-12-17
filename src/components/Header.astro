@@ -59,7 +59,7 @@ const current = Astro.url.pathname.replace(/\/?$/, "/");
                 aria-label={text.language}
                 class="flex h-9 items-center gap-0.5 rounded-lg border border-line bg-surface/50 p-0.5 font-mono text-xs font-semibold"
             >
-                <Icon name="translate" class="mx-1.5 text-base text-muted max-sm:hidden" />
+                <Icon name="languages" class="mx-1.5 text-base text-muted max-sm:hidden" />
                 {langs.map((code) =>
                     code === lang ? (
                         <span
@@ -98,7 +98,7 @@ const current = Astro.url.pathname.replace(/\/?$/, "/");
                 aria-expanded="false"
                 aria-label={text.menu}
             >
-                <Icon name="list" class="text-lg" />
+                <Icon name="menu" class="text-lg" />
             </button>
         </div>
     </div>

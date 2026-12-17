@@ -47,7 +47,7 @@ export interface ContactChannel {
 
 export const contactChannels: ContactChannel[] = [
     {
-        icon: "envelope",
+        icon: "mail",
         label: { en: "Email", de: "E-Mail" },
         bestFor: {
             en: "Questions, collaboration, and privacy or legal requests.",

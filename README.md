@@ -5,7 +5,7 @@ The website of [Maximanu.DE](https://maximanu.de).
 Built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com),
 written in TypeScript and hosted on [Cloudflare](https://developers.cloudflare.com/workers/static-assets/).
 The output is plain static HTML with a few lines of JavaScript (theme toggle, mobile menu).
-Fonts ([Geist](https://vercel.com/font)) and icons ([Bootstrap Icons](https://icons.getbootstrap.com))
+Fonts ([Geist](https://vercel.com/font)) and icons ([Lucide](https://lucide.dev), brand logos from [Simple Icons](https://simpleicons.org))
 are served from the site itself, so a visit makes no requests to other servers.
 
 ## Development
@@ -58,7 +58,7 @@ wrangler.jsonc        Cloudflare config: serves dist/ with 404.html for unknown 
 - **Add a project:** add an entry to `src/data/projects.ts`; it appears on the home page and
   on /projects/.
 - **Use an icon:** `<Icon name="github" />` with any name from
-  [Bootstrap Icons](https://icons.getbootstrap.com). An unknown name fails the build.
+  [Lucide](https://lucide.dev/icons). An unknown name fails the build.
 
 ## Deployment
 

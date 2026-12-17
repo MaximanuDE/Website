@@ -31,7 +31,7 @@ export const projects: Project[] = [
     {
         id: "mlobbysystem",
         name: "MLobbySystem",
-        icon: "box-seam",
+        icon: "package",
         category: { en: "Minecraft plugin", de: "Minecraft-Plugin" },
         tagline: {
             en: "A lightweight lobby plugin for Paper and Folia networks.",
@@ -53,7 +53,7 @@ export const projects: Project[] = [
     {
         id: "shadetools",
         name: "ShadeTools",
-        icon: "tools",
+        icon: "wrench",
         category: { en: "Browser tools", de: "Browser-Tools" },
         tagline: {
             en: "Small browser tools that run entirely on your device.",
@@ -67,7 +67,7 @@ export const projects: Project[] = [
             {
                 label: { en: "Open ShadeTools", de: "ShadeTools öffnen" },
                 href: "https://shadetools.maximanu.de",
-                icon: "box-arrow-up-right",
+                icon: "external-link",
             },
             { label: sourceCode, href: "https://github.com/MaximanuDE/ShadeTools", icon: "github" },
         ],
