@@ -3,20 +3,10 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import SectionHeader from "@/components/SectionHeader.astro";
 import ProjectCard from "@/components/ProjectCard.astro";
 import Icon from "@/components/Icon.astro";
-import { getProject, mlobbyVersions, projects, shadeToolsCount } from "@/data/projects";
-import { getModrinthStats } from "@/lib/modrinth";
-
-const lobbySlug = getProject("mlobbysystem").modrinth;
-const lobbyStats = lobbySlug ? await getModrinthStats(lobbySlug) : null;
-
-const stats = [
-    lobbyStats && { value: lobbyStats.downloads.toLocaleString("en-US"), label: "plugin downloads on Modrinth" },
-    { value: String(shadeToolsCount), label: "browser tools, no tracking" },
-    { value: mlobbyVersions, label: "Minecraft versions supported" },
-].filter((stat) => !!stat);
+import { projects } from "@/data/projects";
 ---
 
-<BaseLayout description="Maximanu.DE builds lightweight Minecraft plugins, privacy-first browser tools and the SolunaMC network.">
+<BaseLayout description="Maximanu.DE builds small, focused software: lightweight, open source and without tracking.">
     <!-- Hero -->
     <section class="relative overflow-hidden border-b border-line">
         <div class="bg-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
@@ -28,15 +18,15 @@ const stats = [
         </div>
 
         <div class="relative container py-20 sm:py-28">
-            <p class="eyebrow">Minecraft · Web tools · Open source</p>
+            <p class="eyebrow">Independent · Open source</p>
 
             <h1 class="mt-5 max-w-3xl text-5xl font-semibold tracking-tight sm:text-6xl lg:text-7xl">
                 Small software, built properly.
             </h1>
 
             <p class="mt-6 max-w-xl text-lg text-muted">
-                Maximanu.DE makes lightweight Minecraft plugins, browser tools that keep your data on your device, and
-                runs the SolunaMC network.
+                Maximanu.DE builds small, focused software that does its job and stays out of your way: lightweight,
+                open source and without tracking.
             </p>
 
             <div class="mt-10 flex flex-wrap gap-3">
@@ -48,21 +38,9 @@ const stats = [
         </div>
     </section>
 
-    <!-- Stats -->
-    <section class="border-b border-line">
-        <dl class="container grid divide-line py-10 sm:grid-cols-3 sm:divide-x">
-            {stats.map((stat) => (
-                <div class="flex flex-col gap-1 py-4 sm:px-8 sm:py-0 sm:first:pl-0">
-                    <dt class="text-sm text-muted">{stat.label}</dt>
-                    <dd class="order-first font-mono text-3xl font-semibold tracking-tight">{stat.value}</dd>
-                </div>
-            ))}
-        </dl>
-    </section>
-
     <!-- Projects -->
     <section class="section container">
-        <SectionHeader eyebrow="Projects" title="What's being built" />
+        <SectionHeader eyebrow="Projects" title="Current projects" />
 
         <div class="mt-12 grid gap-4 md:grid-cols-3">
             {projects.map((project) => (

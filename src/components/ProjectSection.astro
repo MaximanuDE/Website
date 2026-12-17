@@ -1,72 +1,42 @@
 ---
-/* One project, in full, on the projects page. */
+/* One project as a short entry on the projects page: what it is, and where to find it. */
 import Icon from "@/components/Icon.astro";
 import type { Project } from "@/data/projects";
-import { getModrinthStats } from "@/lib/modrinth";
 
 interface Props {
     project: Project;
 }
 
-const { id, name, icon, category, description, links, features, facts, modrinth } = Astro.props.project;
-
-const stats = modrinth ? await getModrinthStats(modrinth) : null;
-const allFacts = [
-    ...(facts ?? []),
-    ...(stats ? [{ label: "Downloads", value: stats.downloads.toLocaleString("en-US") }] : []),
-];
-const [mainLink, ...otherLinks] = links;
+const { id, name, icon, category, description, links } = Astro.props.project;
 ---
 
-<article id={id} class="grid gap-10 py-16 first:pt-0 lg:grid-cols-[18rem_1fr] lg:gap-16">
-    <!-- Overview -->
-    <div class="lg:sticky lg:top-24 lg:self-start">
-        <span class="icon-tile size-12 rounded-xl bg-surface text-xl">
+<article id={id} class="grid gap-4 py-10 first:pt-0 last:pb-0 md:grid-cols-[16rem_1fr] md:gap-12">
+    <div class="flex items-center gap-4 md:items-start">
+        <span class="icon-tile">
             <Icon name={icon} />
         </span>
-        <p class="mt-6 font-mono text-xs text-muted">{category}</p>
-        <h2 class="mt-2 text-3xl font-semibold tracking-tight">{name}</h2>
-
-        {allFacts.length > 0 && (
-            <dl class="mt-8 divide-y divide-line border-y border-line text-sm">
-                {allFacts.map((fact) => (
-                    <div class="flex justify-between gap-4 py-2.5">
-                        <dt class="text-muted">{fact.label}</dt>
-                        <dd class="text-right font-medium">{fact.value}</dd>
-                    </div>
-                ))}
-            </dl>
-        )}
+        <div>
+            <h2 class="text-xl font-semibold tracking-tight">{name}</h2>
+            <p class="mt-0.5 font-mono text-xs text-muted">{category}</p>
+        </div>
     </div>
 
-    <!-- Details -->
     <div>
-        <p class="max-w-2xl text-lg text-muted">{description}</p>
+        <p class="max-w-2xl text-muted">{description}</p>
 
-        {mainLink && (
-            <div class="mt-8 flex flex-wrap gap-3">
-                <a href={mainLink.href} class="btn btn-primary" target="_blank" rel="noopener noreferrer">
-                    <Icon name={mainLink.icon} />
-                    {mainLink.label}
-                </a>
-                {otherLinks.map((link) => (
-                    <a href={link.href} class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
-                        <Icon name={link.icon} />
-                        {link.label}
-                    </a>
-                ))}
-            </div>
-        )}
-
-        {features && (
-            <ul class="mt-12 grid gap-x-10 gap-y-7 sm:grid-cols-2">
-                {features.map((feature) => (
-                    <li class="flex gap-3">
-                        <Icon name={feature.icon} class="mt-1 text-accent" />
-                        <div>
-                            <h3 class="font-medium">{feature.title}</h3>
-                            <p class="mt-1 text-sm leading-6 text-muted">{feature.text}</p>
-                        </div>
+        {links.length > 0 && (
+            <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
+                {links.map((link) => (
+                    <li>
+                        <a
+                            href={link.href}
+                            class="inline-flex items-center gap-1.5 hover:text-accent"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <Icon name={link.icon} class="text-muted" />
+                            {link.label}
+                        </a>
                     </li>
                 ))}
             </ul>

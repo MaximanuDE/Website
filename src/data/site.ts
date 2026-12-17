@@ -49,7 +49,7 @@ export const contactChannels: ContactChannel[] = [
     {
         icon: "github",
         label: "GitHub",
-        bestFor: "Bug reports and feature requests for the plugins and tools.",
+        bestFor: "Source code, bug reports and feature requests.",
         href: site.github,
         display: displayUrl(site.github),
         external: true,

@@ -36,9 +36,8 @@ src/
                       ProjectSection, Icon
   data/
     site.ts           Site name, navigation, contact links
-    projects.ts       All projects: texts, features, facts and links (home + /projects/)
+    projects.ts       All projects: names, short texts and links (home + /projects/)
   lib/icons.ts        Icon set
-  lib/modrinth.ts     Download numbers from Modrinth, fetched at build time
   styles/global.css   Tailwind setup, color tokens, shared classes (.btn, .card, .section, …)
 public/               Files copied as-is (icons, social image, robots.txt)
 public/_headers       Security headers and caching rules for Cloudflare
@@ -51,7 +50,7 @@ wrangler.jsonc        Cloudflare config: serves dist/ with 404.html for unknown 
 - **Add a page:** create `src/pages/name.astro` using `BaseLayout`. It's added to the
   sitemap automatically. For the menu, add it to `nav` in `src/data/site.ts`.
 - **Add a project:** add an entry to `src/data/projects.ts`; it appears on the home page and
-  on /projects/. Set `modrinth` to its Modrinth slug to show live download numbers.
+  on /projects/.
 - **Use an icon:** `<Icon name="github" />` with any name from
   [Bootstrap Icons](https://icons.getbootstrap.com). An unknown name fails the build.
 
