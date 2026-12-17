@@ -40,7 +40,7 @@ src/
   lib/i18n.ts         Languages, paths and the texts shared by every page
   lib/icons.ts        Icon types and brand logos (Simple Icons)
   styles/global.css   Tailwind setup, color tokens, shared classes (.btn, .card, .section, …)
-public/               Files copied as-is (icons, social image, robots.txt)
+public/               Files copied as-is (icons, robots.txt)
 public/_headers       Security headers and caching rules for Cloudflare
 astro.config.mjs      Site URL, sitemap, fonts, Content-Security-Policy, Tailwind
 wrangler.jsonc        Cloudflare config: serves dist/ with 404.html for unknown paths
