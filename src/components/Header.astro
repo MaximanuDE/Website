@@ -9,11 +9,15 @@ const current = Astro.url.pathname.replace(/\/?$/, "/");
 
 <header class="site-header sticky top-0 z-50 border-b border-line bg-bg/80 backdrop-blur">
     <!--
-        One nav for all screen sizes. On small screens it wraps below the
-        brand row and opens and closes by animating its grid row.
+        One nav for all screen sizes. From md up it sits in the middle of three columns
+        (brand, nav, actions), so it is centered on the page. On small screens it wraps
+        below the brand row and opens and closes by animating its grid row.
     -->
-    <div class="container flex flex-wrap items-center gap-x-6 py-3">
-        <a href="/" class="mr-auto flex items-center gap-2 font-semibold tracking-tight md:mr-0">
+    <div class="container flex flex-wrap items-center gap-x-6 py-3 md:grid md:grid-cols-[1fr_auto_1fr]">
+        <a
+            href="/"
+            class="mr-auto flex items-center gap-2.5 font-semibold tracking-tight md:mr-0 md:justify-self-start"
+        >
             <Image src={logo} alt="" width={26} densities={[1, 2, 3]} loading="eager" class="h-auto w-6.5" />
             {site.name}
         </a>
@@ -21,7 +25,7 @@ const current = Astro.url.pathname.replace(/\/?$/, "/");
         <nav
             id="site-nav"
             aria-label="Main"
-            class="invisible order-last grid basis-full grid-rows-[0fr] transition-[grid-template-rows,visibility] duration-300 motion-reduce:transition-none data-open:visible data-open:grid-rows-[1fr] md:visible md:order-none md:ml-auto md:basis-auto md:grid-rows-[1fr]"
+            class="invisible order-last grid basis-full grid-rows-[0fr] transition-[grid-template-rows,visibility] duration-300 motion-reduce:transition-none data-open:visible data-open:grid-rows-[1fr] md:visible md:order-none md:basis-auto md:grid-rows-[1fr]"
         >
             <ul class="-mx-3 flex min-h-0 flex-col overflow-hidden pt-2 text-sm md:mx-0 md:flex-row md:gap-1 md:pt-0">
                 {nav.map((link) => (
@@ -34,7 +38,7 @@ const current = Astro.url.pathname.replace(/\/?$/, "/");
             </ul>
         </nav>
 
-        <div class="flex items-center gap-1">
+        <div class="flex items-center gap-1 md:justify-self-end">
             <a href={site.github} class="icon-btn" target="_blank" rel="noopener noreferrer">
                 <Icon name="github" label={`${site.name} on GitHub`} />
             </a>
