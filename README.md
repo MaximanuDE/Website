@@ -22,8 +22,6 @@ npm run preview             # serve the production build locally
 npm run preview:cloudflare  # build and serve it with Cloudflare's runtime, including _headers
 ```
 
-Dependabot opens one pull request a week with all dependency updates.
-
 ## Structure
 
 ```text
