@@ -33,7 +33,7 @@ const current = Astro.url.pathname.replace(/\/?$/, "/");
         <nav
             id="site-nav"
             aria-label={text.mainNav}
-            class="invisible absolute inset-x-0 top-full grid grid-rows-[0fr] border-b border-line bg-bg shadow-[0_24px_48px_-24px_rgb(0_0_0/0.5)] transition-[grid-template-rows,visibility] duration-300 motion-reduce:transition-none data-open:visible data-open:grid-rows-[1fr] md:visible md:static md:grid-rows-[1fr] md:border-0 md:bg-transparent md:shadow-none"
+            class="invisible absolute inset-x-0 top-full grid grid-rows-[0fr] border-b border-line bg-bg shadow-[0_24px_48px_-24px_rgb(0_0_0/0.5)] transition-[grid-template-rows,visibility] duration-300 data-open:visible data-open:grid-rows-[1fr] motion-reduce:transition-none md:visible md:static md:grid-rows-[1fr] md:border-0 md:bg-transparent md:shadow-none"
         >
             <ul class="container flex min-h-0 flex-col overflow-hidden text-sm md:flex-row md:gap-1 md:p-0">
                 {nav.map((link) => {
