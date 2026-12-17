@@ -28,11 +28,13 @@ src/
   layouts/
     BaseLayout.astro  <head>, meta tags, theme script, header and footer
     LegalLayout.astro Long-form text pages (imprint, privacy)
-  components/         Header, Footer, PageHeader, FeatureCard, ProjectCard, Icon
+  components/         Header, Footer, PageHeader, SectionHeader, ProjectCard,
+                      ProjectSection, FeatureCard, Icon
   data/
     site.ts           Site name, navigation, contact links
-    projects.ts       The projects on /projects/
-  lib/icons.ts        Icon names, type-checked
+    projects.ts       All projects: texts, features, facts and links (home + /projects/)
+  lib/icons.ts        Icon set
+  lib/modrinth.ts     Download numbers from Modrinth, fetched at build time
   styles/global.css   Tailwind setup, color tokens, shared component classes
 public/               Files copied as-is (favicon, social image, robots.txt)
 astro.config.mjs      Site URL, sitemap, Tailwind
@@ -43,7 +45,8 @@ wrangler.jsonc        Cloudflare config: serves dist/ with 404.html for unknown 
 
 - **Add a page:** create `src/pages/name.astro` using `BaseLayout`. It's added to the
   sitemap automatically. For the menu, add it to `nav` in `src/data/site.ts`.
-- **Add a project:** add an entry to `src/data/projects.ts`.
+- **Add a project:** add an entry to `src/data/projects.ts`; it appears on the home page and
+  on /projects/. Set `modrinth` to its Modrinth slug to show live download numbers.
 - **Use an icon:** `<Icon name="github" />` with any name from
   [Bootstrap Icons](https://icons.getbootstrap.com). An unknown name fails the build.
 

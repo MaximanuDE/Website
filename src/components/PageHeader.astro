@@ -1,4 +1,6 @@
 ---
+import SectionHeader from "@/components/SectionHeader.astro";
+
 interface Props {
     eyebrow: string;
     title: string;
@@ -8,8 +10,10 @@ interface Props {
 const { eyebrow, title, text } = Astro.props;
 ---
 
-<section class="container pt-20 pb-12 sm:pt-28">
-    <p class="font-mono text-sm text-muted">{eyebrow}</p>
-    <h1 class="mt-4 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">{title}</h1>
-    <p class="mt-4 max-w-xl text-lg text-muted">{text}</p>
+<section class="relative overflow-hidden border-b border-line">
+    <div class="bg-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
+    <div class="relative container pt-20 pb-14 sm:pt-28 sm:pb-20">
+        <SectionHeader as="h1" eyebrow={eyebrow} title={title} text={text} />
+        <slot />
+    </div>
 </section>

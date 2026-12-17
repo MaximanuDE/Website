@@ -1,48 +1,122 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import PageHeader from "@/components/PageHeader.astro";
-import FeatureCard from "@/components/FeatureCard.astro";
+import SectionHeader from "@/components/SectionHeader.astro";
+import Icon from "@/components/Icon.astro";
+import type { IconName } from "@/lib/icons";
 
-const stack = ["HTML", "CSS", "JavaScript / TypeScript", "Java", "Rust", "Python", "Docker"];
+const areas: { icon: IconName; title: string; text: string; stack: string[] }[] = [
+    {
+        icon: "box-seam",
+        title: "Minecraft plugins",
+        text: "Server plugins for Paper and Folia that do their job without dragging the server down.",
+        stack: ["Java", "Paper & Folia", "Gradle"],
+    },
+    {
+        icon: "window",
+        title: "Web",
+        text: "Fast, simple websites and browser tools that work without accounts or tracking.",
+        stack: ["HTML & CSS", "JavaScript / TypeScript", "Astro", "Tailwind CSS"],
+    },
+    {
+        icon: "hdd-network",
+        title: "Servers & tooling",
+        text: "Running SolunaMC, automating the boring parts and building the odd tool in another language.",
+        stack: ["Docker", "Python", "Rust"],
+    },
+];
+
+const timeline = [
+    { date: "Oct 2024", title: "Maximanu.DE on GitHub", text: "The organization for all projects is created." },
+    { date: "Jan 2025", title: "maximanu.de", text: "Work starts on the first version of maximanu.de." },
+    { date: "Apr 2026", title: "MLobbySystem", text: "The lobby plugin is published on Modrinth." },
+    { date: "Aug 2026", title: "ShadeTools", text: "The first browser tools go live, all running on your device." },
+    { date: "Dec 2026", title: "MLobbySystem 1.0", text: "The first stable release, for Minecraft up to 26.3." },
+];
 ---
 
 <BaseLayout
     title="About"
-    description="What Maximanu.DE is about: simple, lightweight projects for Minecraft and the web."
+    description="What Maximanu.DE is: an independent project from Germany building Minecraft plugins, browser tools and a Minecraft network."
 >
     <PageHeader
         eyebrow="About"
-        title="Keep it simple."
-        text="Maximanu.DE is the home of a handful of projects: a Minecraft network, server plugins and a set of browser tools."
+        title="Independent, focused, made in Germany."
+        text="Maximanu.DE is an independent project that builds tools for Minecraft servers and the web, and runs the SolunaMC network."
     />
 
-    <section class="container pb-16">
-        <p class="max-w-2xl leading-7 text-muted">
-            They all follow the same idea: do one thing, do it well and skip the bloat. Made in Germany.
-        </p>
-
-        <h2 class="mt-12 font-mono text-sm text-muted">Stack</h2>
-        <ul class="mt-4 flex flex-wrap gap-2">
-            {stack.map((item) => <li class="tag">{item}</li>)}
-        </ul>
+    <!-- The idea -->
+    <section class="container grid gap-12 py-20 sm:py-24 lg:grid-cols-[1fr_1.2fr]">
+        <SectionHeader eyebrow="The idea" title="Do one thing, and do it well." />
+        <div class="space-y-5 text-lg leading-8 text-pretty text-muted">
+            <p>
+                A lot of software tries to do everything and ends up heavy, slow and full of things nobody asked for.
+                The projects here go the other way: each one solves a clear problem, stays small and is easy to run.
+            </p>
+            <p>
+                That means plugins you can drop onto a server and configure in a few minutes, tools that open instantly
+                in your browser and never send your data anywhere, and code that's public, so you can see exactly what
+                it does.
+            </p>
+        </div>
     </section>
 
-    <section class="container pb-24 sm:pb-32">
-        <h2 class="font-mono text-sm text-muted">Principles</h2>
+    <!-- What's built here -->
+    <section class="border-y border-line bg-surface">
+        <div class="container py-20 sm:py-24">
+            <SectionHeader eyebrow="Focus" title="What's built here" />
 
-        <div class="mt-6 grid gap-4 sm:grid-cols-2">
-            <FeatureCard icon="feather" title="Lightweight">
-                Small plugins, small pages. If it isn't needed, it doesn't ship.
-            </FeatureCard>
-            <FeatureCard icon="shield-lock" title="Private by default">
-                ShadeTools runs fully on your device: no accounts, no tracking, no servers.
-            </FeatureCard>
-            <FeatureCard icon="controller" title="Made for Minecraft">
-                From SolunaMC to MLobbySystem, a lot here revolves around Minecraft.
-            </FeatureCard>
-            <FeatureCard icon="hdd-network" title="Infrastructure & servers">
-                Keeping SolunaMC and everything else up and running behind the scenes.
-            </FeatureCard>
+            <div class="mt-12 grid gap-4 md:grid-cols-3">
+                {
+                    areas.map((area) => (
+                        <div class="card flex flex-col bg-bg">
+                            <Icon name={area.icon} class="text-xl text-accent" />
+                            <h3 class="mt-4 font-semibold">{area.title}</h3>
+                            <p class="mt-2 text-sm leading-6 text-muted">{area.text}</p>
+                            <ul class="mt-auto flex flex-wrap gap-1.5 pt-5">
+                                {area.stack.map((item) => (
+                                    <li class="tag">{item}</li>
+                                ))}
+                            </ul>
+                        </div>
+                    ))
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="container py-20 sm:py-24">
+        <SectionHeader eyebrow="Timeline" title="How it got here" />
+
+        <ol class="mt-12 max-w-2xl border-l border-line">
+            {
+                timeline.map((entry) => (
+                    <li class="relative pb-10 pl-8 last:pb-0">
+                        <span class="absolute top-1.5 -left-[5px] size-2.5 bg-accent" aria-hidden="true" />
+                        <p class="font-mono text-xs text-muted">{entry.date}</p>
+                        <h3 class="mt-1 font-semibold">{entry.title}</h3>
+                        <p class="mt-1 text-sm leading-6 text-muted">{entry.text}</p>
+                    </li>
+                ))
+            }
+        </ol>
+    </section>
+
+    <!-- Call to action -->
+    <section class="container pb-24 sm:pb-32">
+        <div class="card flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between sm:p-10">
+            <div>
+                <h2 class="text-2xl font-semibold tracking-tight">Want to see the work?</h2>
+                <p class="mt-2 text-muted">Every project, with what it does and where to get it.</p>
+            </div>
+            <div class="flex flex-wrap gap-3">
+                <a href="/projects/" class="btn btn-primary">
+                    View projects
+                    <Icon name="arrow-right" />
+                </a>
+                <a href="/contact/" class="btn btn-secondary">Contact</a>
+            </div>
         </div>
     </section>
 </BaseLayout>

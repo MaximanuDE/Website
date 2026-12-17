@@ -1,65 +1,153 @@
 ---
+import { Image } from "astro:assets";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import SectionHeader from "@/components/SectionHeader.astro";
+import ProjectCard from "@/components/ProjectCard.astro";
 import FeatureCard from "@/components/FeatureCard.astro";
 import Icon from "@/components/Icon.astro";
+import logo from "@/assets/logo.png";
+import { projects, shadeToolsCount } from "@/data/projects";
+import { site } from "@/data/site";
+import { getModrinthStats } from "@/lib/modrinth";
+
+const lobbyStats = await getModrinthStats("mlobbysystem");
+
+const stats = [
+    lobbyStats && { value: lobbyStats.downloads.toLocaleString("en-US"), label: "plugin downloads on Modrinth" },
+    { value: String(shadeToolsCount), label: "browser tools, no tracking" },
+    { value: "1.21.11 – 26.3", label: "Minecraft versions supported" },
+].filter((stat) => !!stat);
 ---
 
 <BaseLayout
-    description="Maximanu.DE: the SolunaMC network, lightweight Minecraft plugins and privacy-friendly browser tools."
+    description="Maximanu.DE builds lightweight Minecraft plugins, privacy-first browser tools and the SolunaMC network."
 >
-    <section class="container pt-24 pb-20 sm:pt-36 sm:pb-28">
-        <p class="flex items-center gap-2 font-mono text-sm text-muted">
-            <span class="size-1.5 rounded-full bg-accent"></span>
-            gaming · web tools · other software
-        </p>
-
-        <h1 class="mt-6 max-w-3xl text-5xl font-semibold tracking-tight text-balance sm:text-7xl">
-            Simple things, built well.
-        </h1>
-
-        <p class="mt-6 max-w-xl text-lg text-muted">
-            Maximanu.DE runs the SolunaMC network, makes lightweight Minecraft plugins and builds privacy-friendly
-            browser tools. No bloat, no nonsense.
-        </p>
-
-        <div class="mt-10 flex flex-wrap gap-3">
-            <a href="/projects/" class="btn btn-primary">
-                Explore projects
-                <Icon name="arrow-right" />
-            </a>
-            <a href="/about/" class="btn btn-secondary">About</a>
+    <!-- Hero -->
+    <section class="relative overflow-hidden border-b border-line">
+        <div class="bg-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
+        <div
+            class="pointer-events-none absolute -top-40 right-0 size-[36rem] rounded-full bg-accent/15 blur-3xl"
+            aria-hidden="true"
+        >
         </div>
-    </section>
 
-    <section class="container pb-20 sm:pb-28">
-        <h2 class="font-mono text-sm text-muted">What's here</h2>
-
-        <div class="mt-6 grid gap-4 sm:grid-cols-3">
-            <FeatureCard icon="controller" title="Minecraft network">
-                SolunaMC, a server network built around community and gameplay.
-            </FeatureCard>
-            <FeatureCard icon="plug" title="Plugins & mods">
-                Lightweight Minecraft plugins on Modrinth, starting with MLobbySystem.
-            </FeatureCard>
-            <FeatureCard icon="tools" title="Browser tools">
-                ShadeTools: handy little helpers that run entirely in your browser.
-            </FeatureCard>
-        </div>
-    </section>
-
-    <section class="container pb-24 sm:pb-32">
-        <div class="card flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between sm:p-10">
+        <div class="relative container grid items-center gap-12 pt-20 pb-20 sm:pt-28 lg:grid-cols-[1fr_auto] lg:pb-28">
             <div>
-                <h2 class="text-2xl font-semibold tracking-tight">Got a question?</h2>
-                <p class="mt-2 text-muted">
-                    Bug report, idea or just want to say hi? Email, GitHub or Discord, pick your favorite.
+                <p class="flex items-center gap-2 font-mono text-sm text-accent">
+                    <span class="size-1.5 bg-accent"></span>
+                    Minecraft · Web tools · Open source
                 </p>
+
+                <h1 class="mt-5 max-w-3xl text-5xl font-semibold tracking-tight text-balance sm:text-6xl lg:text-7xl">
+                    Small software, built properly.
+                </h1>
+
+                <p class="mt-6 max-w-xl text-lg text-pretty text-muted">
+                    Maximanu.DE makes lightweight Minecraft plugins, browser tools that keep your data on your device,
+                    and runs the SolunaMC network.
+                </p>
+
+                <div class="mt-10 flex flex-wrap gap-3">
+                    <a href="/projects/" class="btn btn-primary">
+                        Explore projects
+                        <Icon name="arrow-right" />
+                    </a>
+                    <a href={site.github} class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+                        <Icon name="github" />
+                        GitHub
+                    </a>
+                </div>
             </div>
 
-            <a href="/contact/" class="btn btn-primary shrink-0 self-start sm:self-auto">
-                Get in touch
+            <Image
+                src={logo}
+                alt=""
+                width={260}
+                densities={[1, 2]}
+                loading="eager"
+                class="hidden h-auto w-56 drop-shadow-[0_24px_48px_rgb(37_99_235/0.35)] lg:block xl:w-64"
+            />
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="border-b border-line">
+        <dl class="container grid divide-line py-10 sm:grid-cols-3 sm:divide-x">
+            {
+                stats.map((stat) => (
+                    <div class="flex flex-col gap-1 py-4 sm:px-8 sm:py-0 sm:first:pl-0">
+                        <dt class="text-sm text-muted">{stat.label}</dt>
+                        <dd class="order-first font-mono text-3xl font-semibold tracking-tight">{stat.value}</dd>
+                    </div>
+                ))
+            }
+        </dl>
+    </section>
+
+    <!-- Projects -->
+    <section class="container py-20 sm:py-28">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+            <SectionHeader
+                eyebrow="Projects"
+                title="What's being built"
+                text="A lobby plugin for Minecraft networks, a set of privacy-first browser tools and a Minecraft network of its own."
+            />
+            <a href="/projects/" class="btn btn-secondary">
+                All projects
                 <Icon name="arrow-right" />
             </a>
+        </div>
+
+        <div class="mt-12 grid gap-4 md:grid-cols-3">
+            {projects.map((project) => <ProjectCard project={project} />)}
+        </div>
+    </section>
+
+    <!-- Principles -->
+    <section class="border-y border-line bg-surface">
+        <div class="container py-20 sm:py-28">
+            <SectionHeader
+                eyebrow="Principles"
+                title="Lightweight, private, open"
+                text="Three rules that every project here follows."
+            />
+
+            <div class="mt-12 grid gap-4 md:grid-cols-3">
+                <FeatureCard icon="feather" title="Lightweight">
+                    Plugins that don't slow your server down and pages without a pile of scripts. If it isn't needed, it
+                    doesn't ship.
+                </FeatureCard>
+                <FeatureCard icon="shield-lock" title="Private by default">
+                    No tracking and no accounts. ShadeTools runs fully in your browser, and this site loads nothing from
+                    third parties.
+                </FeatureCard>
+                <FeatureCard icon="code-slash" title="Open source">
+                    The code is on GitHub. MLobbySystem is GPL-3.0, so you can read it, change it and build it yourself.
+                </FeatureCard>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to action -->
+    <section class="container py-20 sm:py-28">
+        <div class="relative overflow-hidden rounded-2xl border border-line bg-fg px-8 py-12 text-bg sm:px-12">
+            <div
+                class="pointer-events-none absolute -right-20 -bottom-32 size-96 rounded-full bg-accent/40 blur-3xl"
+                aria-hidden="true"
+            >
+            </div>
+            <div class="relative flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+                <div class="max-w-xl">
+                    <h2 class="text-3xl font-semibold tracking-tight">Have an idea or found a bug?</h2>
+                    <p class="mt-3 text-bg/70">
+                        Bug reports, feature ideas or just a hello: email, GitHub or Discord, whatever suits you.
+                    </p>
+                </div>
+                <a href="/contact/" class="btn shrink-0 self-start bg-bg text-fg hover:bg-bg/90 md:self-auto">
+                    Get in touch
+                    <Icon name="arrow-right" />
+                </a>
+            </div>
         </div>
     </section>
 </BaseLayout>

@@ -23,34 +23,43 @@ export const legalNav = [
     { href: "/privacy/", label: "Privacy Policy" },
 ] as const;
 
-export interface ContactLink {
+export interface ContactChannel {
     icon: IconName;
     label: string;
+    /** What this channel is the right choice for. */
+    bestFor: string;
     href: string;
     /** The address as shown to the visitor. */
     display: string;
+    action: string;
     external?: boolean;
 }
 
-export const contactLinks: ContactLink[] = [
+export const contactChannels: ContactChannel[] = [
     {
         icon: "envelope",
         label: "Email",
+        bestFor: "Questions, collaboration, and privacy or legal requests.",
         href: `mailto:${site.email}`,
         display: site.email,
+        action: "Write an email",
     },
     {
         icon: "github",
         label: "GitHub",
+        bestFor: "Bug reports and feature requests for the plugins and tools.",
         href: site.github,
         display: "github.com/MaximanuDE",
+        action: "Open GitHub",
         external: true,
     },
     {
         icon: "discord",
         label: "Discord",
+        bestFor: "The community, quick questions and news.",
         href: site.discord,
         display: "dsc.gg/maximanu",
+        action: "Join the server",
         external: true,
     },
 ];

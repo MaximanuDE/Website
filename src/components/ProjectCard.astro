@@ -1,4 +1,5 @@
 ---
+/* A project teaser for the home page; links to its section on /projects/. */
 import Icon from "@/components/Icon.astro";
 import type { Project } from "@/data/projects";
 
@@ -6,27 +7,29 @@ interface Props {
     project: Project;
 }
 
-const { name, icon, status, description, tags, href, linkLabel } = Astro.props.project;
+const { id, name, icon, category, tagline, tags } = Astro.props.project;
 ---
 
-<article class="card flex flex-col">
+<a
+    href={`/projects/#${id}`}
+    class="card group flex flex-col transition-colors hover:border-accent/50 focus-visible:border-accent"
+>
     <div class="flex items-center justify-between">
-        <Icon name={icon} class="text-xl text-accent" />
-        <span class="tag">{status}</span>
+        <span class="grid size-10 place-items-center rounded-lg border border-line bg-bg text-lg text-accent">
+            <Icon name={icon} />
+        </span>
+        <span class="font-mono text-xs text-muted">{category}</span>
     </div>
 
-    <h2 class="mt-4 text-lg font-semibold">{name}</h2>
-    <p class="mt-2 text-sm leading-6 text-muted">{description}</p>
-    <!-- mt-auto keeps tags and link at the bottom, so links line up across cards. -->
-    <p class="mt-auto pt-4 font-mono text-xs text-muted">{tags.join(" · ")}</p>
+    <h3 class="mt-5 text-lg font-semibold">{name}</h3>
+    <p class="mt-2 text-sm leading-6 text-muted">{tagline}</p>
 
-    <a
-        href={href}
-        class="mt-6 inline-flex items-center gap-1.5 self-start text-sm font-medium hover:text-accent"
-        target="_blank"
-        rel="noopener noreferrer"
-    >
-        {linkLabel}
-        <Icon name="arrow-up-right" />
-    </a>
-</article>
+    <ul class="mt-auto flex flex-wrap gap-1.5 pt-5">
+        {tags.slice(0, 3).map((tag) => <li class="tag">{tag}</li>)}
+    </ul>
+
+    <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-medium group-hover:text-accent">
+        Learn more
+        <Icon name="arrow-right" class="transition-transform group-hover:translate-x-0.5" />
+    </span>
+</a>

@@ -50,6 +50,16 @@
     padding-inline: 1.5rem;
 }
 
+/* Faint block grid behind page headers, a nod to Minecraft. Fades out downwards. */
+@utility bg-grid {
+    background-image:
+        linear-gradient(to right, var(--line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+    background-size: 3rem 3rem;
+    background-position: center top;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, black 30%, transparent 75%);
+}
+
 @layer base {
     html {
         scroll-behavior: smooth;
