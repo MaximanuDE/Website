@@ -80,6 +80,8 @@ const current = Astro.url.pathname.replace(/\/?$/, "/");
 
     themeToggle.addEventListener("click", () => {
         const theme = root.dataset.theme === "dark" ? "light" : "dark";
+        // The newly shown sun or moon turns in (see #theme-toggle in global.css).
+        themeToggle.toggleAttribute("data-animate", true);
         const apply = () => {
             root.dataset.theme = theme;
             syncThemeToggle();
