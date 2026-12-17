@@ -38,7 +38,7 @@ src/
     site.ts           Site name, navigation, contact links
     projects.ts       All projects: names, short texts and links (home + /projects/)
   lib/i18n.ts         Languages, paths and the texts shared by every page
-  lib/icons.ts        Icon set
+  lib/icons.ts        Icon types and brand logos (Simple Icons)
   styles/global.css   Tailwind setup, color tokens, shared classes (.btn, .card, .section, …)
 public/               Files copied as-is (icons, social image, robots.txt)
 public/_headers       Security headers and caching rules for Cloudflare
@@ -55,8 +55,9 @@ wrangler.jsonc        Cloudflare config: serves dist/ with 404.html for unknown 
   language of their browser; the EN/DE button in the header switches and remembers it.
 - **Add a project:** add an entry to `src/data/projects.ts`; it appears on the home page and
   on /projects/.
-- **Use an icon:** `<Icon name="github" />` with any name from
-  [Lucide](https://lucide.dev/icons). An unknown name fails the build.
+- **Use an icon:** import it from Lucide and pass it to `Icon`:
+  `import Mail from "@lucide/astro/icons/mail"`, then `<Icon icon={Mail} />`
+  ([all icons](https://lucide.dev/icons)). Brand logos such as `github` come from `@/lib/icons`.
 
 ## Deployment
 

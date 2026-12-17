@@ -3,7 +3,10 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import PageHeader from "@/components/PageHeader.astro";
 import SectionHeader from "@/components/SectionHeader.astro";
 import Icon from "@/components/Icon.astro";
-import type { IconName } from "@/lib/icons";
+import type { IconSource } from "@/lib/icons";
+import AppWindow from "@lucide/astro/icons/app-window";
+import Package from "@lucide/astro/icons/package";
+import Server from "@lucide/astro/icons/server";
 import { langFromUrl, langPaths, type Localized } from "@/lib/i18n";
 
 export const getStaticPaths = langPaths;
@@ -46,9 +49,9 @@ const text = {
     },
 }[lang];
 
-const areas: { icon: IconName; title: Localized; text: Localized; stack: string[] }[] = [
+const areas: { icon: IconSource; title: Localized; text: Localized; stack: string[] }[] = [
     {
-        icon: "package",
+        icon: Package,
         title: { en: "Server plugins", de: "Server-Plugins" },
         text: {
             en: "Plugins and server software that do their job without dragging the server down.",
@@ -57,7 +60,7 @@ const areas: { icon: IconName; title: Localized; text: Localized; stack: string[
         stack: ["Java", "Paper & Folia", "Gradle"],
     },
     {
-        icon: "app-window",
+        icon: AppWindow,
         title: { en: "Web", de: "Web" },
         text: {
             en: "Fast, simple websites and browser tools that work without accounts or tracking.",
@@ -66,7 +69,7 @@ const areas: { icon: IconName; title: Localized; text: Localized; stack: string[
         stack: ["HTML & CSS", "JavaScript / TypeScript", "Astro", "Tailwind CSS"],
     },
     {
-        icon: "server",
+        icon: Server,
         title: { en: "Servers & tooling", de: "Server & Tooling" },
         text: {
             en: "Running servers, automating the boring parts and building the odd tool in another language.",
@@ -142,7 +145,7 @@ const timeline: { date: Localized; title: string; text: Localized }[] = [
                 {areas.map((area) => (
                     <div class="reveal">
                         <span class="icon-tile">
-                            <Icon name={area.icon} />
+                            <Icon icon={area.icon} />
                         </span>
                         <h3 class="mt-4 font-semibold">{area.title[lang]}</h3>
                         <p class="mt-2 text-sm leading-6 text-muted">{area.text[lang]}</p>

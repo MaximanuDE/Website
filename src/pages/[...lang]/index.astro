@@ -3,6 +3,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import SectionHeader from "@/components/SectionHeader.astro";
 import ProjectCard from "@/components/ProjectCard.astro";
 import Icon from "@/components/Icon.astro";
+import ArrowRight from "@lucide/astro/icons/arrow-right";
 import { projects } from "@/data/projects";
 import { langFromUrl, langPaths, localize } from "@/lib/i18n";
 
@@ -59,7 +60,7 @@ const text = {
             <div class="mt-10 flex flex-wrap gap-3 motion-safe:animate-fade-up motion-safe:[animation-delay:180ms]">
                 <a href={localize("/projects/", lang)} class="btn btn-primary">
                     {text.cta}
-                    <Icon name="arrow-right" />
+                    <Icon icon={ArrowRight} />
                 </a>
             </div>
         </div>

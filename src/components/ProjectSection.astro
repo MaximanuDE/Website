@@ -15,7 +15,7 @@ const lang = langFromUrl(Astro.url);
 <article id={id} class="reveal grid gap-4 py-10 first:pt-0 last:pb-0 md:grid-cols-[16rem_1fr] md:gap-12">
     <div class="flex items-center gap-4 md:items-start">
         <span class="icon-tile">
-            <Icon name={icon} />
+            <Icon icon={icon} />
         </span>
         <div>
             <h2 class="text-xl font-semibold tracking-tight">{name}</h2>
@@ -36,7 +36,7 @@ const lang = langFromUrl(Astro.url);
                             target="_blank"
                             rel="noopener noreferrer"
                         >
-                            <Icon name={link.icon} class="text-muted" />
+                            <Icon icon={link.icon} class="text-muted" />
                             {link.label[lang]}
                         </a>
                     </li>

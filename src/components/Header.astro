@@ -1,6 +1,11 @@
 ---
 import { Image } from "astro:assets";
 import Icon from "@/components/Icon.astro";
+import Languages from "@lucide/astro/icons/languages";
+import Menu from "@lucide/astro/icons/menu";
+import Moon from "@lucide/astro/icons/moon";
+import Sun from "@lucide/astro/icons/sun";
+import { github } from "@/lib/icons";
 import logo from "@/assets/logo.png";
 import { nav, site } from "@/data/site";
 import { langFromUrl, langNames, langs, localize, t, translatePath } from "@/lib/i18n";
@@ -46,7 +51,7 @@ const current = Astro.url.pathname.replace(/\/?$/, "/");
 
         <div class="flex items-center gap-1 md:justify-self-end">
             <a href={site.github} class="icon-btn" target="_blank" rel="noopener noreferrer">
-                <Icon name="github" label={`${site.name} ${text.onGitHub}`} />
+                <Icon icon={github} label={`${site.name} ${text.onGitHub}`} />
             </a>
 
             <!--
@@ -59,7 +64,7 @@ const current = Astro.url.pathname.replace(/\/?$/, "/");
                 aria-label={text.language}
                 class="flex h-9 items-center gap-0.5 rounded-lg border border-line bg-surface/50 p-0.5 font-mono text-xs font-semibold"
             >
-                <Icon name="languages" class="mx-1.5 text-base text-muted max-sm:hidden" />
+                <Icon icon={Languages} class="mx-1.5 text-base text-muted max-sm:hidden" />
                 {langs.map((code) =>
                     code === lang ? (
                         <span
@@ -86,8 +91,8 @@ const current = Astro.url.pathname.replace(/\/?$/, "/");
             </div>
 
             <button id="theme-toggle" type="button" class="icon-btn" aria-label={text.darkTheme} aria-pressed="false">
-                <Icon name="moon" class="dark:hidden" />
-                <Icon name="sun" class="hidden dark:inline-block" />
+                <Icon icon={Moon} class="dark:hidden" />
+                <Icon icon={Sun} class="hidden dark:inline-block" />
             </button>
 
             <button
@@ -98,7 +103,7 @@ const current = Astro.url.pathname.replace(/\/?$/, "/");
                 aria-expanded="false"
                 aria-label={text.menu}
             >
-                <Icon name="menu" class="text-lg" />
+                <Icon icon={Menu} class="text-lg" />
             </button>
         </div>
     </div>

@@ -1,10 +1,16 @@
-import type { IconName } from "@/lib/icons";
+import type { IconSource } from "@/lib/icons";
+import Download from "@lucide/astro/icons/download";
+import ExternalLink from "@lucide/astro/icons/external-link";
+import Gem from "@lucide/astro/icons/gem";
+import Package from "@lucide/astro/icons/package";
+import Wrench from "@lucide/astro/icons/wrench";
+import { github } from "@/lib/icons";
 import type { Localized } from "@/lib/i18n";
 
 export interface ProjectLink {
     label: Localized;
     href: string;
-    icon: IconName;
+    icon: IconSource;
 }
 
 /**
@@ -15,7 +21,7 @@ export interface Project {
     /** Used as the anchor on the projects page. */
     id: string;
     name: string;
-    icon: IconName;
+    icon: IconSource;
     category: Localized;
     /** One line, for the cards on the home page. */
     tagline: Localized;
@@ -31,7 +37,7 @@ export const projects: Project[] = [
     {
         id: "mlobbysystem",
         name: "MLobbySystem",
-        icon: "package",
+        icon: Package,
         category: { en: "Minecraft plugin", de: "Minecraft-Plugin" },
         tagline: {
             en: "A lightweight lobby plugin for Paper and Folia networks.",
@@ -45,15 +51,15 @@ export const projects: Project[] = [
             {
                 label: { en: "Modrinth", de: "Modrinth" },
                 href: "https://modrinth.com/plugin/mlobbysystem",
-                icon: "download",
+                icon: Download,
             },
-            { label: sourceCode, href: "https://github.com/MaximanuDE/LobbySystem", icon: "github" },
+            { label: sourceCode, href: "https://github.com/MaximanuDE/LobbySystem", icon: github },
         ],
     },
     {
         id: "shadetools",
         name: "ShadeTools",
-        icon: "wrench",
+        icon: Wrench,
         category: { en: "Browser tools", de: "Browser-Tools" },
         tagline: {
             en: "Small browser tools that run entirely on your device.",
@@ -67,15 +73,15 @@ export const projects: Project[] = [
             {
                 label: { en: "Open ShadeTools", de: "ShadeTools öffnen" },
                 href: "https://shadetools.maximanu.de",
-                icon: "external-link",
+                icon: ExternalLink,
             },
-            { label: sourceCode, href: "https://github.com/MaximanuDE/ShadeTools", icon: "github" },
+            { label: sourceCode, href: "https://github.com/MaximanuDE/ShadeTools", icon: github },
         ],
     },
     {
         id: "solunamc",
         name: "SolunaMC",
-        icon: "gem",
+        icon: Gem,
         category: { en: "Minecraft network", de: "Minecraft-Netzwerk" },
         tagline: {
             en: "A Minecraft network built around community and gameplay.",
@@ -89,7 +95,7 @@ export const projects: Project[] = [
             {
                 label: { en: "Visit SolunaMC", de: "SolunaMC besuchen" },
                 href: "https://solunamc.de",
-                icon: "external-link",
+                icon: ExternalLink,
             },
         ],
     },

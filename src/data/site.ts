@@ -1,4 +1,6 @@
-import type { IconName } from "@/lib/icons";
+import type { IconSource } from "@/lib/icons";
+import Mail from "@lucide/astro/icons/mail";
+import { discord, github } from "@/lib/icons";
 import type { Localized } from "@/lib/i18n";
 
 export const site = {
@@ -35,7 +37,7 @@ export const legalNav: NavLink[] = [
 ];
 
 export interface ContactChannel {
-    icon: IconName;
+    icon: IconSource;
     label: Localized;
     /** What this channel is the right choice for. */
     bestFor: Localized;
@@ -47,7 +49,7 @@ export interface ContactChannel {
 
 export const contactChannels: ContactChannel[] = [
     {
-        icon: "mail",
+        icon: Mail,
         label: { en: "Email", de: "E-Mail" },
         bestFor: {
             en: "Questions, collaboration, and privacy or legal requests.",
@@ -57,7 +59,7 @@ export const contactChannels: ContactChannel[] = [
         display: site.email,
     },
     {
-        icon: "github",
+        icon: github,
         label: { en: "GitHub", de: "GitHub" },
         bestFor: {
             en: "Source code, bug reports and feature requests.",
@@ -68,7 +70,7 @@ export const contactChannels: ContactChannel[] = [
         external: true,
     },
     {
-        icon: "discord",
+        icon: discord,
         label: { en: "Discord", de: "Discord" },
         bestFor: {
             en: "The community, quick questions and news.",

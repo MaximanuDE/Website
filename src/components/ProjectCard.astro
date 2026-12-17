@@ -1,6 +1,7 @@
 ---
 /* A project teaser for the home page; links to its section on /projects/. */
 import Icon from "@/components/Icon.astro";
+import ArrowRight from "@lucide/astro/icons/arrow-right";
 import type { Project } from "@/data/projects";
 import { langFromUrl, localize } from "@/lib/i18n";
 
@@ -15,9 +16,9 @@ const lang = langFromUrl(Astro.url);
 <a href={`${localize("/projects/", lang)}#${id}`} class="card card-link reveal group flex flex-col">
     <div class="flex items-center justify-between">
         <span class="icon-tile">
-            <Icon name={icon} />
+            <Icon icon={icon} />
         </span>
-        <Icon name="arrow-right" class="text-muted transition group-hover:translate-x-0.5 group-hover:text-accent" />
+        <Icon icon={ArrowRight} class="text-muted transition group-hover:translate-x-0.5 group-hover:text-accent" />
     </div>
 
     <p class="mt-5 font-mono text-xs text-muted">{category[lang]}</p>
