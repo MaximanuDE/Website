@@ -1,5 +1,8 @@
 import type { IconName } from "@/lib/icons";
 
+/** Minecraft versions MLobbySystem supports; shown on the home page and the projects page. */
+export const mlobbyVersions = "1.21.11 – 26.3";
+
 export interface ProjectLink {
     label: string;
     href: string;
@@ -82,7 +85,7 @@ export const projects: Project[] = [
         ],
         facts: [
             { label: "Platforms", value: "Paper, Purpur, Folia" },
-            { label: "Versions", value: "1.21.11 – 26.3" },
+            { label: "Versions", value: mlobbyVersions },
             { label: "Proxies", value: "BungeeCord, Velocity" },
             { label: "License", value: "GPL-3.0" },
         ],

@@ -15,7 +15,7 @@ const { title, description, eyebrow, text } = Astro.props;
 <BaseLayout title={title} description={description}>
     <PageHeader eyebrow={eyebrow} title={title} text={text} />
 
-    <section class="container pb-24 sm:pb-32">
+    <section class="section container">
         <div class="prose max-w-3xl">
             <slot />
         </div>

@@ -11,17 +11,14 @@ const { eyebrow, title, text, as: Heading = "h2" } = Astro.props;
 ---
 
 <div class="max-w-2xl">
-    <p class="flex items-center gap-2 font-mono text-sm text-accent">
-        <span class="size-1.5 bg-accent"></span>
-        {eyebrow}
-    </p>
+    <p class="eyebrow">{eyebrow}</p>
     <Heading
         class:list={[
-            "mt-3 font-semibold tracking-tight text-balance",
+            "mt-3 font-semibold tracking-tight",
             Heading === "h1" ? "text-4xl sm:text-5xl" : "text-3xl sm:text-4xl",
         ]}
     >
         {title}
     </Heading>
-    {text && <p class="mt-4 text-lg text-pretty text-muted">{text}</p>}
+    {text && <p class="mt-4 text-lg text-muted">{text}</p>}
 </div>

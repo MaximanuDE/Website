@@ -1,0 +1,6 @@
+# Same line endings on every system, as Prettier expects.
+* text=auto eol=lf
+
+*.png binary
+*.ico binary
+*.woff2 binary

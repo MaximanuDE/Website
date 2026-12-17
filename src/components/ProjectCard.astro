@@ -15,7 +15,7 @@ const { id, name, icon, category, tagline, tags } = Astro.props.project;
     class="card group flex flex-col transition-colors hover:border-accent/50 focus-visible:border-accent"
 >
     <div class="flex items-center justify-between">
-        <span class="grid size-10 place-items-center rounded-lg border border-line bg-bg text-lg text-accent">
+        <span class="icon-tile">
             <Icon name={icon} />
         </span>
         <span class="font-mono text-xs text-muted">{category}</span>

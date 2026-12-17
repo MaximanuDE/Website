@@ -4,7 +4,6 @@
  */
 export interface ModrinthStats {
     downloads: number;
-    followers: number;
 }
 
 const cache = new Map<string, Promise<ModrinthStats | null>>();
@@ -27,8 +26,8 @@ async function fetchStats(slug: string): Promise<ModrinthStats | null> {
         if (!response.ok) {
             return null;
         }
-        const project = (await response.json()) as { downloads: number; followers: number };
-        return { downloads: project.downloads, followers: project.followers };
+        const project = (await response.json()) as { downloads: number };
+        return { downloads: project.downloads };
     } catch {
         return null;
     }

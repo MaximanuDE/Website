@@ -2,7 +2,7 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import PageHeader from "@/components/PageHeader.astro";
 import SectionHeader from "@/components/SectionHeader.astro";
-import Icon from "@/components/Icon.astro";
+import FeatureCard from "@/components/FeatureCard.astro";
 import type { IconName } from "@/lib/icons";
 
 const areas: { icon: IconName; title: string; text: string; stack: string[] }[] = [
@@ -46,9 +46,9 @@ const timeline = [
     />
 
     <!-- The idea -->
-    <section class="container grid gap-12 py-20 sm:py-24 lg:grid-cols-[1fr_1.2fr]">
+    <section class="section container grid gap-12 lg:grid-cols-[1fr_1.2fr]">
         <SectionHeader eyebrow="The idea" title="Do one thing, and do it well." />
-        <div class="space-y-5 text-lg leading-8 text-pretty text-muted">
+        <div class="space-y-5 text-lg leading-8 text-muted">
             <p>
                 A lot of software tries to do everything and ends up heavy, slow and full of things nobody asked for.
                 The projects here go the other way: each one solves a clear problem, stays small and is easy to run.
@@ -63,28 +63,26 @@ const timeline = [
 
     <!-- What's built here -->
     <section class="border-y border-line bg-surface">
-        <div class="container py-20 sm:py-24">
+        <div class="section container">
             <SectionHeader eyebrow="Focus" title="What's built here" />
 
             <div class="mt-12 grid gap-4 md:grid-cols-3">
                 {areas.map((area) => (
-                    <div class="card flex flex-col bg-bg">
-                        <Icon name={area.icon} class="text-xl text-accent" />
-                        <h3 class="mt-4 font-semibold">{area.title}</h3>
-                        <p class="mt-2 text-sm leading-6 text-muted">{area.text}</p>
-                        <ul class="mt-auto flex flex-wrap gap-1.5 pt-5">
+                    <FeatureCard icon={area.icon} title={area.title} class="bg-bg">
+                        {area.text}
+                        <ul slot="footer" class="mt-auto flex flex-wrap gap-1.5 pt-5">
                             {area.stack.map((item) => (
                                 <li class="tag">{item}</li>
                             ))}
                         </ul>
-                    </div>
+                    </FeatureCard>
                 ))}
             </div>
         </div>
     </section>
 
     <!-- Timeline -->
-    <section class="container py-20 sm:py-24">
+    <section class="section container">
         <SectionHeader eyebrow="Timeline" title="How it got here" />
 
         <ol class="mt-12 max-w-2xl border-l border-line">
@@ -97,24 +95,5 @@ const timeline = [
                 </li>
             ))}
         </ol>
-    </section>
-
-    <!-- Call to action -->
-    <section class="container pb-24 sm:pb-32">
-        <div class="card flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between sm:p-10">
-            <div>
-                <h2 class="text-2xl font-semibold tracking-tight">Want to see the work?</h2>
-                <p class="mt-2 text-muted">Every project, with what it does and where to get it.</p>
-            </div>
-            <div class="flex flex-wrap gap-3">
-                <a href="/projects/" class="btn btn-primary">
-                    View projects
-                    <Icon name="arrow-right" />
-                </a>
-                <a href="/contact/" class="btn btn-secondary">
-                    Contact
-                </a>
-            </div>
-        </div>
     </section>
 </BaseLayout>

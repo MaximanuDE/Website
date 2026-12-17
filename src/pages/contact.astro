@@ -33,11 +33,11 @@ const topics = [
         text="Pick the channel that fits what you have in mind. Messages in English or German are both fine."
     />
 
-    <section class="container py-20 sm:py-24">
+    <section class="section container">
         <ul class="grid gap-4 md:grid-cols-3">
             {contactChannels.map((channel) => (
                 <li class="card flex flex-col">
-                    <span class="grid size-10 place-items-center rounded-lg border border-line bg-bg text-lg text-accent">
+                    <span class="icon-tile">
                         <Icon name={channel.icon} />
                     </span>
                     <h2 class="mt-5 text-lg font-semibold">{channel.label}</h2>
@@ -57,7 +57,7 @@ const topics = [
     </section>
 
     <section class="border-t border-line bg-surface">
-        <div class="container py-20 sm:py-24">
+        <div class="section container">
             <SectionHeader eyebrow="Before you write" title="Common questions" />
 
             <dl class="mt-12 grid gap-10 md:grid-cols-3">

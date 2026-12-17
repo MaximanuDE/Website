@@ -7,7 +7,11 @@ export const site = {
     email: "solunamcde@gmail.com",
     github: "https://github.com/MaximanuDE",
     discord: "https://dsc.gg/maximanu",
+    modrinth: "https://modrinth.com/organization/maximanu.de",
 } as const;
+
+/** A URL as shown to visitors, without "https://". */
+const displayUrl = (url: string) => url.replace(/^https?:\/\//, "");
 
 /** Main navigation, shown in the header. */
 export const nav = [
@@ -49,7 +53,7 @@ export const contactChannels: ContactChannel[] = [
         label: "GitHub",
         bestFor: "Bug reports and feature requests for the plugins and tools.",
         href: site.github,
-        display: "github.com/MaximanuDE",
+        display: displayUrl(site.github),
         action: "Open GitHub",
         external: true,
     },
@@ -58,7 +62,7 @@ export const contactChannels: ContactChannel[] = [
         label: "Discord",
         bestFor: "The community, quick questions and news.",
         href: site.discord,
-        display: "dsc.gg/maximanu",
+        display: displayUrl(site.discord),
         action: "Join the server",
         external: true,
     },

@@ -69,6 +69,8 @@
 @layer base {
     html {
         scroll-behavior: smooth;
+        /* Keeps the layout from shifting between pages with and without a scrollbar. */
+        scrollbar-gutter: stable;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -82,12 +84,59 @@
         scroll-margin-top: 5rem;
     }
 
+    /* Even line breaks: balanced headings, no single word left on a paragraph's last line. */
+    h1,
+    h2,
+    h3 {
+        text-wrap: balance;
+    }
+
+    p,
+    li,
+    dd {
+        text-wrap: pretty;
+    }
+
+    /* Tailwind 4 leaves buttons with the default arrow cursor. */
+    button:not(:disabled) {
+        cursor: pointer;
+    }
+
+    ::selection {
+        background-color: color-mix(in oklab, var(--accent) 25%, transparent);
+    }
+
     :focus-visible {
         @apply rounded-md outline-2 outline-offset-2 outline-accent;
     }
 }
 
 @layer components {
+    /* Vertical rhythm of page sections. */
+    .section {
+        @apply py-20 sm:py-24;
+    }
+
+    /* Small mono label above headings, with a block in the accent color. */
+    .eyebrow {
+        @apply flex items-center gap-2 font-mono text-sm text-accent;
+
+        &::before {
+            content: "";
+            @apply size-1.5 bg-accent;
+        }
+    }
+
+    /* An icon in a small framed square. */
+    .icon-tile {
+        @apply grid size-10 shrink-0 place-items-center rounded-lg border border-line bg-bg text-lg text-accent;
+    }
+
+    /* Soft colored light behind a section; give it a position, size and color. */
+    .glow {
+        @apply pointer-events-none absolute rounded-full blur-3xl;
+    }
+
     .btn {
         @apply inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition-colors;
     }
@@ -126,10 +175,6 @@
 
         & h3 {
             @apply mt-8 mb-2 font-semibold text-fg;
-        }
-
-        & h4 {
-            @apply mt-6 mb-2 text-sm font-semibold text-fg;
         }
 
         & p,

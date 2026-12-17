@@ -21,7 +21,7 @@ const [mainLink, ...otherLinks] = links;
 <article id={id} class="grid gap-10 py-16 first:pt-0 lg:grid-cols-[18rem_1fr] lg:gap-16">
     <!-- Overview -->
     <div class="lg:sticky lg:top-24 lg:self-start">
-        <span class="grid size-12 place-items-center rounded-xl border border-line bg-surface text-xl text-accent">
+        <span class="icon-tile size-12 rounded-xl bg-surface text-xl">
             <Icon name={icon} />
         </span>
         <p class="mt-6 font-mono text-xs text-muted">{category}</p>
@@ -47,7 +47,7 @@ const [mainLink, ...otherLinks] = links;
 
     <!-- Details -->
     <div>
-        <p class="max-w-2xl text-lg text-pretty text-muted">{description}</p>
+        <p class="max-w-2xl text-lg text-muted">{description}</p>
 
         {mainLink && (
             <div class="mt-8 flex flex-wrap gap-3">

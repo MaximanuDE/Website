@@ -14,11 +14,15 @@ Requires Node.js 26 (see `.nvmrc`).
 
 ```sh
 npm install
-npm run dev      # local preview with live reload on http://localhost:4321
-npm run check    # type-check the TypeScript files (.astro files are checked in the editor)
-npm run build    # type-check, then build into dist/
-npm run preview  # serve the production build locally
+npm run dev                 # local preview with live reload on http://localhost:4321
+npm run check               # type-check (.astro files are checked in the editor) and check formatting
+npm run format              # format all files with Prettier
+npm run build               # type-check, then build into dist/
+npm run preview             # serve the production build locally
+npm run preview:cloudflare  # build and serve it with Cloudflare's runtime, including _headers
 ```
+
+Dependabot opens one pull request a week with all dependency updates.
 
 ## Structure
 
@@ -35,9 +39,10 @@ src/
     projects.ts       All projects: texts, features, facts and links (home + /projects/)
   lib/icons.ts        Icon set
   lib/modrinth.ts     Download numbers from Modrinth, fetched at build time
-  styles/global.css   Tailwind setup, color tokens, shared component classes
-public/               Files copied as-is (favicon, social image, robots.txt)
-astro.config.mjs      Site URL, sitemap, Tailwind
+  styles/global.css   Tailwind setup, color tokens, shared classes (.btn, .card, .section, …)
+public/               Files copied as-is (icons, social image, robots.txt)
+public/_headers       Security headers and caching rules for Cloudflare
+astro.config.mjs      Site URL, sitemap, fonts, Content-Security-Policy, Tailwind
 wrangler.jsonc        Cloudflare config: serves dist/ with 404.html for unknown paths
 ```
 

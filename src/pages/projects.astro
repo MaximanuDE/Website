@@ -4,7 +4,6 @@ import PageHeader from "@/components/PageHeader.astro";
 import ProjectSection from "@/components/ProjectSection.astro";
 import Icon from "@/components/Icon.astro";
 import { projects } from "@/data/projects";
-import { site } from "@/data/site";
 ---
 
 <BaseLayout
@@ -26,27 +25,9 @@ import { site } from "@/data/site";
         </nav>
     </PageHeader>
 
-    <div class="container divide-y divide-line py-20 sm:py-24">
+    <div class="section container divide-y divide-line">
         {projects.map((project) => (
             <ProjectSection project={project} />
         ))}
     </div>
-
-    <section class="container pb-24 sm:pb-32">
-        <div class="card flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between sm:p-10">
-            <div>
-                <h2 class="text-2xl font-semibold tracking-tight">More on GitHub</h2>
-                <p class="mt-2 text-muted">Source code, issues and work in progress, all in one place.</p>
-            </div>
-            <a
-                href={site.github}
-                class="btn btn-primary shrink-0 self-start sm:self-auto"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                <Icon name="github" />
-                github.com/MaximanuDE
-            </a>
-        </div>
-    </section>
 </BaseLayout>
