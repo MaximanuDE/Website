@@ -4,7 +4,7 @@ import ExternalLink from "@lucide/astro/icons/external-link";
 import Gem from "@lucide/astro/icons/gem";
 import Package from "@lucide/astro/icons/package";
 import Wrench from "@lucide/astro/icons/wrench";
-import { github } from "@/lib/icons";
+import GitHub from "@/components/icons/GitHub.astro";
 import type { Localized } from "@/lib/i18n";
 
 export interface ProjectLink {
@@ -53,7 +53,7 @@ export const projects: Project[] = [
                 href: "https://modrinth.com/plugin/mlobbysystem",
                 icon: Download,
             },
-            { label: sourceCode, href: "https://github.com/MaximanuDE/LobbySystem", icon: github },
+            { label: sourceCode, href: "https://github.com/MaximanuDE/LobbySystem", icon: GitHub },
         ],
     },
     {
@@ -75,7 +75,7 @@ export const projects: Project[] = [
                 href: "https://shadetools.maximanu.de",
                 icon: ExternalLink,
             },
-            { label: sourceCode, href: "https://github.com/MaximanuDE/ShadeTools", icon: github },
+            { label: sourceCode, href: "https://github.com/MaximanuDE/ShadeTools", icon: GitHub },
         ],
     },
     {

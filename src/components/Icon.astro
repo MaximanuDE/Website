@@ -1,7 +1,7 @@
 ---
 /*
    An icon, rendered as inline SVG at build time and sized like the text around it (1em).
-   Takes a Lucide icon component or a Simple Icons logo (see src/lib/icons.ts).
+   Takes a Lucide icon or one of the logo components in src/components/icons/ (see src/lib/icons.ts).
    No icon font and no request to a CDN: only the icons a page uses end up in it.
 */
 import type { HTMLAttributes } from "astro/types";
@@ -13,31 +13,14 @@ interface Props extends HTMLAttributes<"svg"> {
     label?: string;
 }
 
-const { icon, label, class: className, ...rest } = Astro.props;
-
-const attributes = {
-    ...rest,
-    class: ["shrink-0", className].filter(Boolean).join(" "),
-    "aria-hidden": label ? undefined : ("true" as const),
-    role: label ? "img" : undefined,
-    "aria-label": label,
-};
-// A Simple Icons logo is data (a path on a 24 × 24 grid); a Lucide icon is a component.
-const path = "path" in icon ? icon.path : undefined;
-const Lucide = "path" in icon ? undefined : icon;
+const { icon: Svg, label, class: className, ...rest } = Astro.props;
 ---
 
-{Lucide ? (
-    <Lucide {...attributes} size="1em" />
-) : (
-    <svg
-        {...attributes}
-        xmlns="http://www.w3.org/2000/svg"
-        width="1em"
-        height="1em"
-        viewBox="0 0 24 24"
-        fill="currentColor"
-    >
-        <path d={path} />
-    </svg>
-)}
+<Svg
+    {...rest}
+    size="1em"
+    class:list={["shrink-0", className]}
+    aria-hidden={label ? undefined : "true"}
+    role={label ? "img" : undefined}
+    aria-label={label}
+/>

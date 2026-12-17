@@ -1,6 +1,7 @@
 import type { IconSource } from "@/lib/icons";
 import Mail from "@lucide/astro/icons/mail";
-import { discord, github } from "@/lib/icons";
+import Discord from "@/components/icons/Discord.astro";
+import GitHub from "@/components/icons/GitHub.astro";
 import type { Localized } from "@/lib/i18n";
 
 export const site = {
@@ -59,7 +60,7 @@ export const contactChannels: ContactChannel[] = [
         display: site.email,
     },
     {
-        icon: github,
+        icon: GitHub,
         label: { en: "GitHub", de: "GitHub" },
         bestFor: {
             en: "Source code, bug reports and feature requests.",
@@ -70,7 +71,7 @@ export const contactChannels: ContactChannel[] = [
         external: true,
     },
     {
-        icon: discord,
+        icon: Discord,
         label: { en: "Discord", de: "Discord" },
         bestFor: {
             en: "The community, quick questions and news.",

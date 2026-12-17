@@ -5,7 +5,7 @@ The website of [Maximanu.DE](https://maximanu.de).
 Built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com),
 written in TypeScript and hosted on [Cloudflare](https://developers.cloudflare.com/workers/static-assets/).
 The output is plain static HTML with a few lines of JavaScript (theme toggle, mobile menu).
-Fonts ([Geist](https://vercel.com/font)) and icons ([Lucide](https://lucide.dev), brand logos from [Simple Icons](https://simpleicons.org))
+Fonts ([Geist](https://vercel.com/font)) and icons ([Lucide](https://lucide.dev); the GitHub and Discord logos from the brands' own sources)
 are served from the site itself, so a visit makes no requests to other servers.
 
 ## Development
@@ -33,12 +33,12 @@ src/
     BaseLayout.astro  <head>, meta tags, language and theme scripts, header and footer
     LegalLayout.astro Long-form text pages (imprint, privacy)
   components/         Header, Footer, PageHeader, SectionHeader, ProjectCard,
-                      ProjectSection, Icon
+                      ProjectSection, Icon; icons/ holds the GitHub and Discord logos
   data/
     site.ts           Site name, navigation, contact links
     projects.ts       All projects: names, short texts and links (home + /projects/)
   lib/i18n.ts         Languages, paths and the texts shared by every page
-  lib/icons.ts        Icon types and brand logos (Simple Icons)
+  lib/icons.ts        Icon type: a Lucide icon or a logo component
   styles/global.css   Tailwind setup, color tokens, shared classes (.btn, .card, .section, …)
 public/               Files copied as-is (icons, robots.txt)
 public/_headers       Security headers and caching rules for Cloudflare
@@ -57,7 +57,7 @@ wrangler.jsonc        Cloudflare config: serves dist/ with 404.html for unknown 
   on /projects/.
 - **Use an icon:** import it from Lucide and pass it to `Icon`:
   `import Mail from "@lucide/astro/icons/mail"`, then `<Icon icon={Mail} />`
-  ([all icons](https://lucide.dev/icons)). Brand logos such as `github` come from `@/lib/icons`.
+  ([all icons](https://lucide.dev/icons)). Brand logos are components in `src/components/icons/`.
 
 ## Deployment
 
