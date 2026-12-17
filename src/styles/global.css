@@ -72,41 +72,41 @@
 
 @keyframes drift-a {
     25% {
-        transform: translate(7rem, 3rem) scale(1.1);
+        transform: translate(calc(7 * var(--drift)), calc(3 * var(--drift))) scale(1.1);
         opacity: 0.8;
     }
     50% {
-        transform: translate(2rem, -4rem) scale(0.92);
+        transform: translate(calc(2 * var(--drift)), calc(-4 * var(--drift))) scale(0.92);
     }
     75% {
-        transform: translate(-6rem, 2rem) scale(1.06);
+        transform: translate(calc(-6 * var(--drift)), calc(2 * var(--drift))) scale(1.06);
         opacity: 0.9;
     }
 }
 
 @keyframes drift-b {
     20% {
-        transform: translate(-5rem, -3rem) scale(1.08);
+        transform: translate(calc(-5 * var(--drift)), calc(-3 * var(--drift))) scale(1.08);
     }
     55% {
-        transform: translate(4rem, 5rem) scale(0.9);
+        transform: translate(calc(4 * var(--drift)), calc(5 * var(--drift))) scale(0.9);
         opacity: 0.7;
     }
     80% {
-        transform: translate(6rem, -2rem) scale(1.12);
+        transform: translate(calc(6 * var(--drift)), calc(-2 * var(--drift))) scale(1.12);
     }
 }
 
 @keyframes drift-c {
     30% {
-        transform: translate(3rem, -5rem) scale(0.94);
+        transform: translate(calc(3 * var(--drift)), calc(-5 * var(--drift))) scale(0.94);
         opacity: 0.85;
     }
     60% {
-        transform: translate(-7rem, 1rem) scale(1.1);
+        transform: translate(calc(-7 * var(--drift)), calc(1 * var(--drift))) scale(1.1);
     }
     85% {
-        transform: translate(-2rem, 4rem) scale(1);
+        transform: translate(calc(-2 * var(--drift)), calc(4 * var(--drift))) scale(1);
         opacity: 0.75;
     }
 }
@@ -250,7 +250,9 @@
 
     /* Soft colored light behind a section; give it a position, size and color. */
     .glow {
-        @apply pointer-events-none absolute rounded-full blur-3xl motion-safe:animate-drift;
+        /* Unit for how far the glows wander; half as far on small screens. */
+        --drift: 0.5rem;
+        @apply pointer-events-none absolute rounded-full blur-3xl motion-safe:animate-drift md:[--drift:1rem];
     }
 
     .btn {

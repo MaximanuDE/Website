@@ -12,7 +12,10 @@ const { eyebrow, title, text } = Astro.props;
 
 <section class="relative overflow-hidden border-b border-line">
     <div class="bg-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
-    <div class="glow -top-40 -right-24 size-[28rem] bg-accent/15" aria-hidden="true"></div>
+    <div
+        class="glow -top-24 -right-20 size-64 bg-accent/15 md:-top-40 md:-right-24 md:size-[28rem]"
+        aria-hidden="true"
+    ></div>
     <div class="relative container pt-20 pb-14 motion-safe:animate-fade-up sm:pt-28 sm:pb-20">
         <SectionHeader as="h1" eyebrow={eyebrow} title={title} text={text} />
     </div>
