@@ -10,7 +10,7 @@ are served from the site itself, so a visit makes no requests to other servers.
 
 ## Development
 
-Requires Node.js 26 (see `.nvmrc`).
+Requires Node.js 26.15.1 or newer.
 
 ```sh
 npm install
@@ -65,4 +65,4 @@ Cloudflare builds and publishes every push to `main`:
 
 - Build command: `npm run build`
 - Output directory: `dist`
-- Node.js version: taken from `.nvmrc`
+- Node.js version: taken from `.node-version` (`26`, so the newest Node 26 Cloudflare offers)
